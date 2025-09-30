@@ -1,0 +1,1993 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LuxeScent Online - Systems Analysis & Design</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            overflow-x: hidden;
+        }
+        
+        .presentation-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        .slide {
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            margin: 30px 0;
+            padding: 40px;
+            min-height: 80vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+        
+        .title-slide {
+            background: linear-gradient(135deg, #2c3e50, #3498db);
+            color: white;
+            text-align: center;
+        }
+        
+        .title-slide h1 {
+            font-size: 3rem;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+        
+        .subtitle {
+            font-size: 1.5rem;
+            opacity: 0.9;
+            margin-bottom: 30px;
+        }
+        
+        .slide h2 {
+            color: #2c3e50;
+            font-size: 2.5rem;
+            margin-bottom: 30px;
+            border-bottom: 3px solid #3498db;
+            padding-bottom: 10px;
+        }
+        
+        .slide h3 {
+            color: #34495e;
+            font-size: 1.8rem;
+            margin: 25px 0 15px 0;
+        }
+        
+        .slide p, .slide li {
+            font-size: 1.1rem;
+            line-height: 1.6;
+            color: #2c3e50;
+            margin-bottom: 15px;
+        }
+        
+        .highlight-box {
+            background: #ecf0f1;
+            border-left: 5px solid #3498db;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 8px;
+        }
+        
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin: 20px 0;
+        }
+        
+        .stat-card {
+            background: #3498db;
+            color: white;
+            padding: 20px;
+            border-radius: 10px;
+            text-align: center;
+        }
+        
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: bold;
+        }
+        
+        .stat-label {
+            font-size: 1rem;
+            opacity: 0.9;
+        }
+        
+        .requirements-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            margin: 20px 0;
+        }
+        
+        .requirements-column h4 {
+            color: #2c3e50;
+            font-size: 1.3rem;
+            margin-bottom: 15px;
+            padding-bottom: 8px;
+            border-bottom: 2px solid #ecf0f1;
+        }
+        
+        .diagram-container {
+            background: #f8f9fa;
+            border: 2px solid #e9ecef;
+            border-radius: 10px;
+            padding: 20px;
+            margin: 20px 0;
+            text-align: center;
+        }
+        
+        .uml-diagram {
+            max-width: 100%;
+            height: auto;
+            margin: 10px 0;
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+        }
+        
+        th, td {
+            border: 1px solid #ddd;
+            padding: 12px;
+            text-align: left;
+        }
+        
+        th {
+            background-color: #3498db;
+            color: white;
+        }
+        
+        .author-info {
+            text-align: center;
+            margin-top: 30px;
+            padding-top: 20px;
+            border-top: 2px solid #ecf0f1;
+            opacity: 0.7;
+        }
+        
+        .navigation {
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    background: rgba(52, 73, 94, 0.9);
+    color: white;
+    padding: 10px 20px;
+    border-radius: 25px;
+    backdrop-filter: blur(10px);
+    display: none; /* ADDED: Hide the navigation counter */
+}
+        
+        .slide-counter {
+            font-size: 0.9rem;
+        }
+        
+        @media (max-width: 768px) {
+            .presentation-container {
+                padding: 10px;
+            }
+            
+            .slide {
+                padding: 20px;
+            }
+            
+            .title-slide h1 {
+                font-size: 2rem;
+            }
+            
+            .slide h2 {
+                font-size: 1.8rem;
+            }
+            
+            .requirements-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="presentation-container">
+        
+        <!-- Title Slide -->
+        <div class="slide title-slide">
+            <h1>LuxeScent Online</h1>
+            <p class="subtitle">Designer Perfume E-commerce Platform</p>
+            <p class="subtitle">Systems Development Lifecycle Project</p>
+            <div class="author-info" style="color: white; opacity: 1;">
+                <p><strong>Course:</strong> INFO104 Systems Analysis and Design</p>
+                <p><strong>Institution:</strong> Midlands State University</p>
+                <p><strong>Academic Year:</strong> 2024/25</p>
+            </div>
+        </div>
+
+        <!-- Slide 1: Business Scenario Overview -->
+        <div class="slide">
+            <h2>1. Business Scenario Overview</h2>
+            
+            <div class="highlight-box">
+                <h3>LuxeScent Online Vision</h3>
+                <p><strong>Business Model:</strong> Direct-to-customer online designer perfume retailer with delivery services</p>
+                <p><strong>Target Market:</strong> Affluent consumers aged 25-55 seeking authentic designer fragrances</p>
+                <p><strong>Value Proposition:</strong> Clean, simple platform offering genuine designer perfumes with convenient home delivery</p>
+            </div>
+
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-number">25-55</div>
+                    <div class="stat-label">Target Age Range</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">150+</div>
+                    <div class="stat-label">Initial Product Range</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">76%</div>
+                    <div class="stat-label">Mobile Users</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">92%</div>
+                    <div class="stat-label">Prefer WhatsApp Support</div>
+                </div>
+            </div>
+
+            <h3>Key Business Challenges Addressed</h3>
+            <ul>
+                <li>Limited access to authentic designer perfumes in Zimbabwe</li>
+                <li>High import costs from traditional brick-and-mortar stores</li>
+                <li>Lack of convenient online fragrance shopping platforms</li>
+                <li>Need for local payment method integration (EcoCash, OneMoney)</li>
+                <li>Trust issues with online luxury purchases</li>
+            </ul>
+        </div>
+
+        <!-- Slide 2: Feasibility Study - Financial Analysis -->
+        <div class="slide">
+            <h2>2. Feasibility Study: Financial Analysis</h2>
+            
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-number">$15,800</div>
+                    <div class="stat-label">Initial Investment</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">49.7%</div>
+                    <div class="stat-label">Year 1 ROI</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">$27,373</div>
+                    <div class="stat-label">3-Year NPV</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">1.6 Years</div>
+                    <div class="stat-label">Payback Period</div>
+                </div>
+            </div>
+
+            <h3>Investment Breakdown (Adjusted - No Payment Processing)</h3>
+            <table>
+                <tr>
+                    <th>Component</th>
+                    <th>Cost (USD)</th>
+                </tr>
+                <tr>
+                    <td>Website Development</td>
+                    <td>$3,500</td>
+                </tr>
+                <tr>
+                    <td>E-commerce Platform License</td>
+                    <td>$500</td>
+                </tr>
+                <tr>
+                    <td>Initial Inventory</td>
+                    <td>$8,000</td>
+                </tr>
+                <tr>
+                    <td>Warehouse Setup</td>
+                    <td>$2,000</td>
+                </tr>
+                <tr>
+                    <td>Marketing Campaign</td>
+                    <td>$1,500</td>
+                </tr>
+                <tr>
+                    <td>Equipment & Licensing</td>
+                    <td>$300</td>
+                </tr>
+                <tr style="background-color: #f8f9fa; font-weight: bold;">
+                    <td>Total Initial Investment</td>
+                    <td>$15,800</td>
+                </tr>
+            </table>
+
+            <div class="highlight-box">
+                <strong>Key Finding:</strong> Project shows strong financial viability with positive ROI from Year 1 and quick payback period of 1.6 years.
+            </div>
+        </div>
+
+        <!-- Slide 3: Technical & Operational Feasibility -->
+        <div class="slide">
+            <h2>3. Technical & Operational Feasibility</h2>
+            
+            <div class="requirements-grid">
+                <div class="requirements-column">
+                    <h4>✅ Technical Feasibility</h4>
+                    <ul>
+                        <li><strong>Platform:</strong> Proven e-commerce solutions (WooCommerce)</li>
+                        <li><strong>Hosting:</strong> Cloud hosting with 99% uptime</li>
+                        <li><strong>Mobile:</strong> Responsive design for 76% mobile users</li>
+                        <li><strong>Integration:</strong> WhatsApp Business API available</li>
+                        <li><strong>Payment:</strong> External verification system (no direct processing)</li>
+                        <li><strong>Local Support:</strong> Skilled developers available in Zimbabwe</li>
+                    </ul>
+                </div>
+                
+                <div class="requirements-column">
+                    <h4>✅ Operational Feasibility</h4>
+                    <ul>
+                        <li><strong>Staffing:</strong> 3 employees (owner + 2 part-time)</li>
+                        <li><strong>Skills:</strong> Basic e-commerce management required</li>
+                        <li><strong>Suppliers:</strong> Established perfume distributors identified</li>
+                        <li><strong>Delivery:</strong> Local courier partnerships available</li>
+                        <li><strong>Customer Service:</strong> WhatsApp-based support system</li>
+                        <li><strong>Inventory:</strong> Small warehouse adequate for initial scale</li>
+                    </ul>
+                </div>
+            </div>
+
+            <h3>Project Timeline</h3>
+            <table>
+                <tr>
+                    <th>Phase</th>
+                    <th>Duration</th>
+                    <th>Key Activities</th>
+                </tr>
+                <tr>
+                    <td>Planning & Design</td>
+                    <td>4 weeks</td>
+                    <td>Requirements analysis, system design, UI/UX</td>
+                </tr>
+                <tr>
+                    <td>Development</td>
+                    <td>8 weeks</td>
+                    <td>Platform setup, customisation, testing</td>
+                </tr>
+                <tr>
+                    <td>Content & Inventory</td>
+                    <td>4 weeks</td>
+                    <td>Product photography, descriptions, stock setup</td>
+                </tr>
+                <tr>
+                    <td>Testing & Launch</td>
+                    <td>4 weeks</td>
+                    <td>Quality assurance, staff training, go-live</td>
+                </tr>
+            </table>
+
+            <h3>Project Gantt Chart</h3>
+            <div class="diagram-container">
+                <svg width="1000" height="350" viewBox="0 0 1000 350" style="max-width: 100%; height: auto;">
+                    <!-- Title -->
+                    <text x="500" y="30" text-anchor="middle" font-size="18" font-weight="bold" fill="#2c3e50">Project Gantt Chart - 20 Week Timeline</text>
+                    
+                    <!-- Timeline axis -->
+                    <line x1="150" y1="280" x2="950" y2="280" stroke="#2c3e50" stroke-width="2"/>
+    
+                    <!-- Week markers -->
+                    <text x="150" y="300" text-anchor="middle" font-size="12" fill="#2c3e50">Week 0</text>
+                    <text x="310" y="300" text-anchor="middle" font-size="12" fill="#2c3e50">Week 4</text>
+                    <text x="470" y="300" text-anchor="middle" font-size="12" fill="#2c3e50">Week 8</text>
+                    <text x="630" y="300" text-anchor="middle" font-size="12" fill="#2c3e50">Week 12</text>
+                    <text x="790" y="300" text-anchor="middle" font-size="12" fill="#2c3e50">Week 16</text>
+                    <text x="950" y="300" text-anchor="middle" font-size="12" fill="#2c3e50">Week 20</text>
+    
+                    <!-- Vertical grid lines -->
+                    <line x1="150" y1="270" x2="150" y2="290" stroke="#2c3e50" stroke-width="2"/>
+                    <line x1="310" y1="270" x2="310" y2="290" stroke="#2c3e50" stroke-width="2"/>
+                    <line x1="470" y1="270" x2="470" y2="290" stroke="#2c3e50" stroke-width="2"/>
+                    <line x1="630" y1="270" x2="630" y2="290" stroke="#2c3e50" stroke-width="2"/>
+                    <line x1="790" y1="270" x2="790" y2="290" stroke="#2c3e50" stroke-width="2"/>
+                    <line x1="950" y1="270" x2="950" y2="290" stroke="#2c3e50" stroke-width="2"/>
+    
+                    <!-- Phase labels on left -->
+                    <text x="140" y="90" text-anchor="end" font-size="12" fill="#2c3e50" font-weight="bold">Planning & Design</text>
+                    <text x="140" y="140" text-anchor="end" font-size="12" fill="#2c3e50" font-weight="bold">Development</text>
+                    <text x="140" y="190" text-anchor="end" font-size="12" fill="#2c3e50" font-weight="bold">Content & Inventory</text>
+                    <text x="140" y="240" text-anchor="end" font-size="12" fill="#2c3e50" font-weight="bold">Testing & Launch</text>
+    
+                    <!-- Gantt bars (horizontal) -->
+                    <!-- Planning & Design (weeks 0-4) -->
+                    <rect x="150" y="70" width="160" height="35" fill="#3498db" stroke="#2c3e50" stroke-width="2" rx="5"/>
+                    <text x="230" y="92" text-anchor="middle" font-size="13" fill="white" font-weight="bold">4 weeks</text>
+    
+                    <!-- Development (weeks 4-12) -->
+                    <rect x="310" y="120" width="320" height="35" fill="#e74c3c" stroke="#2c3e50" stroke-width="2" rx="5"/>
+                    <text x="470" y="142" text-anchor="middle" font-size="13" fill="white" font-weight="bold">8 weeks</text>
+    
+                    <!-- Content & Inventory (weeks 12-16) -->
+                    <rect x="630" y="170" width="160" height="35" fill="#27ae60" stroke="#2c3e50" stroke-width="2" rx="5"/>
+                    <text x="710" y="192" text-anchor="middle" font-size="13" fill="white" font-weight="bold">4 weeks</text>
+    
+                    <!-- Testing & Launch (weeks 16-20) -->
+                    <rect x="790" y="220" width="160" height="35" fill="#f39c12" stroke="#2c3e50" stroke-width="2" rx="5"/>
+                    <text x="870" y="242" text-anchor="middle" font-size="13" fill="white" font-weight="bold">4 weeks</text>
+    
+                    <!-- Legend -->
+                    <rect x="50" y="60" width="15" height="15" fill="#3498db"/>
+                    <text x="70" y="72" font-size="11" fill="#2c3e50">Planning</text>
+    
+                    <rect x="50" y="85" width="15" height="15" fill="#e74c3c"/>
+                    <text x="70" y="97" font-size="11" fill="#2c3e50">Development</text>
+    
+                    <rect x="50" y="110" width="15" height="15" fill="#27ae60"/>
+                    <text x="70" y="122" font-size="11" fill="#2c3e50">Content</text>
+    
+                    <rect x="50" y="135" width="15" height="15" fill="#f39c12"/>
+                    <text x="70" y="147" font-size="11" fill="#2c3e50">Testing</text>
+                </svg>
+            </div>
+
+            <div class="highlight-box">
+                <strong>Schedule Feasibility:</strong> 20-week project timeline is realistic and achievable with available resources.
+            </div>
+        </div>
+
+        <!-- Slide 4: Requirements Gathering Summary -->
+        <div class="slide">
+            <h2>4. Requirements Gathering Summary</h2>
+            
+            <h3>Investigative Techniques Used</h3>
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-number">12</div>
+                    <div class="stat-label">Customer Interviews</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">50</div>
+                    <div class="stat-label">Survey Responses</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">5</div>
+                    <div class="stat-label">Competitor Analysis</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">3</div>
+                    <div class="stat-label">Observational Studies</div>
+                </div>
+            </div>
+
+            <div class="requirements-grid">
+                <div class="requirements-column">
+                    <h4>Key Functional Requirements (39 total)</h4>
+                    <ul>
+                        <li><strong>User Management:</strong> Registration, login, profiles (5 requirements)</li>
+                        <li><strong>Product Catalogue:</strong> Display, search, filtering (7 requirements)</li>
+                        <li><strong>Shopping Cart:</strong> Add/remove items, calculations (5 requirements)</li>
+                        <li><strong>Order Management:</strong> Processing, tracking, notifications (8 requirements)</li>
+                        <li><strong>Payment Verification:</strong> External verification, confirmations (4 requirements)</li>
+                        <li><strong>Delivery Management:</strong> Scheduling, tracking (4 requirements)</li>
+                        <li><strong>Communication:</strong> WhatsApp, email integration (4 requirements)</li>
+                        <li><strong>Reporting:</strong> Sales analytics, inventory (2 requirements)</li>
+                    </ul>
+                </div>
+                
+                <div class="requirements-column">
+                    <h4>Critical Non-Functional Requirements (24 total)</h4>
+                    <ul>
+                        <li><strong>Performance:</strong> 5-second load time, 100 concurrent users</li>
+                        <li><strong>Security:</strong> SSL encryption, secure authentication</li>
+                        <li><strong>Usability:</strong> Mobile-responsive, intuitive navigation</li>
+                        <li><strong>Reliability:</strong> 99% uptime, daily backups</li>
+                        <li><strong>Scalability:</strong> Support 1,000 users, 500+ products</li>
+                        <li><strong>Compatibility:</strong> Multi-browser, cross-platform</li>
+                    </ul>
+                    
+                    <h4>Key User Stories</h4>
+                    <ul style="font-size: 0.95rem;">
+                        <li>"As a customer, I want to browse by brand"</li>
+                        <li>"As a customer, I want WhatsApp order updates"</li>
+                        <li>"As a business owner, I want real-time inventory"</li>
+                        <li>"As an admin, I want sales reports"</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 5: Use Case Diagram -->
+        <div class="slide">
+            <h2>5. Use Case Diagram</h2>
+            
+            <div class="diagram-container">
+                <img src="LuxeScent Online - Use Case Diagram.png" alt="Use Case Diagram" class="uml-diagram" style="max-width: 100%; height: auto; background: #000;">
+            </div>
+
+            <div style="display: none;">
+                <!-- Original SVG hidden -->
+                <svg width="1000" height="650" viewBox="0 0 1000 650" style="max-width: 100%; height: auto;">
+                    <!-- System boundary with shadow effect -->
+                    <rect x="195" y="45" width="610" height="510" fill="#f8f9fa" stroke="#2c3e50" stroke-width="3" rx="15"/>
+                    <rect x="200" y="50" width="600" height="500" fill="none" stroke="#3498db" stroke-width="3" rx="10"/>
+                    <text x="500" y="30" text-anchor="middle" font-size="18" font-weight="bold" fill="#2c3e50">LuxeScent Online System</text>
+
+                    <!-- Actors -->
+                    <!-- Customer -->
+                    <g id="customer">
+                        <circle cx="100" cy="200" r="25" fill="none" stroke="#3498db" stroke-width="3"/>
+                        <line x1="100" y1="225" x2="100" y2="280" stroke="#3498db" stroke-width="3"/>
+                        <line x1="100" y1="245" x2="70" y2="270" stroke="#3498db" stroke-width="3"/>
+                        <line x1="100" y1="245" x2="130" y2="270" stroke="#3498db" stroke-width="3"/>
+                        <line x1="100" y1="280" x2="75" y2="315" stroke="#3498db" stroke-width="3"/>
+                        <line x1="100" y1="280" x2="125" y2="315" stroke="#3498db" stroke-width="3"/>
+                        <text x="100" y="340" text-anchor="middle" font-size="14" font-weight="bold" fill="#2c3e50">Customer</text>
+                    </g>
+                    
+                    <!-- Admin -->
+                    <g id="admin">
+                        <circle cx="900" cy="200" r="25" fill="none" stroke="#e74c3c" stroke-width="3"/>
+                        <line x1="900" y1="225" x2="900" y2="280" stroke="#e74c3c" stroke-width="3"/>
+                        <line x1="900" y1="245" x2="870" y2="270" stroke="#e74c3c" stroke-width="3"/>
+                        <line x1="900" y1="245" x2="930" y2="270" stroke="#e74c3c" stroke-width="3"/>
+                        <line x1="900" y1="280" x2="875" y2="315" stroke="#e74c3c" stroke-width="3"/>
+                        <line x1="900" y1="280" x2="925" y2="315" stroke="#e74c3c" stroke-width="3"/>
+                        <text x="900" y="340" text-anchor="middle" font-size="14" font-weight="bold" fill="#2c3e50">Administrator</text>
+                    </g>
+                    
+                    <!-- Payment System -->
+                    <g id="payment-system">
+                        <circle cx="900" cy="500" r="25" fill="none" stroke="#9b59b6" stroke-width="3"/>
+                        <line x1="900" y1="525" x2="900" y2="580" stroke="#9b59b6" stroke-width="3"/>
+                        <line x1="900" y1="545" x2="870" y2="570" stroke="#9b59b6" stroke-width="3"/>
+                        <line x1="900" y1="545" x2="930" y2="570" stroke="#9b59b6" stroke-width="3"/>
+                        <line x1="900" y1="580" x2="875" y2="615" stroke="#9b59b6" stroke-width="3"/>
+                        <line x1="900" y1="580" x2="925" y2="615" stroke="#9b59b6" stroke-width="3"/>
+                        <text x="900" y="635" text-anchor="middle" font-size="14" font-weight="bold" fill="#2c3e50">Payment System</text>
+                    </g>
+                    
+                    <!-- Use Cases - Better organized -->
+                    <!-- Row 1: Customer-facing -->
+                    <ellipse cx="300" cy="120" rx="80" ry="30" fill="#e3f2fd" stroke="#3498db" stroke-width="2"/>
+                    <text x="300" y="125" text-anchor="middle" font-size="12" fill="#2c3e50" font-weight="bold">Browse Products</text>
+                    
+                    <ellipse cx="500" cy="120" rx="80" ry="30" fill="#e3f2fd" stroke="#3498db" stroke-width="2"/>
+                    <text x="500" y="125" text-anchor="middle" font-size="12" fill="#2c3e50" font-weight="bold">Search Products</text>
+                    
+                    <ellipse cx="700" cy="120" rx="80" ry="30" fill="#ffebee" stroke="#e74c3c" stroke-width="2"/>
+                    <text x="700" y="125" text-anchor="middle" font-size="12" fill="#2c3e50" font-weight="bold">Manage Products</text>
+                    
+                    <!-- Row 2: Cart & Orders -->
+                    <ellipse cx="300" cy="220" rx="80" ry="30" fill="#e3f2fd" stroke="#3498db" stroke-width="2"/>
+                    <text x="300" y="225" text-anchor="middle" font-size="12" fill="#2c3e50" font-weight="bold">Manage Cart</text>
+                    
+                    <ellipse cx="500" cy="220" rx="80" ry="30" fill="#e3f2fd" stroke="#3498db" stroke-width="2"/>
+                    <text x="500" y="225" text-anchor="middle" font-size="12" fill="#2c3e50" font-weight="bold">Place Order</text>
+                    
+                    <ellipse cx="700" cy="220" rx="80" ry="30" fill="#ffebee" stroke="#e74c3c" stroke-width="2"/>
+                    <text x="700" y="225" text-anchor="middle" font-size="12" fill="#2c3e50" font-weight="bold">Process Orders</text>
+                    
+                    <!-- Row 3: Payment & Tracking -->
+                    <ellipse cx="300" cy="320" rx="80" ry="30" fill="#e3f2fd" stroke="#3498db" stroke-width="2"/>
+                    <text x="300" y="325" text-anchor="middle" font-size="12" fill="#2c3e50" font-weight="bold">Track Order</text>
+                    
+                    <ellipse cx="500" cy="320" rx="80" ry="30" fill="#f3e5f5" stroke="#9b59b6" stroke-width="2"/>
+                    <text x="500" y="325" text-anchor="middle" font-size="12" fill="#2c3e50" font-weight="bold">Verify Payment</text>
+                    
+                    <ellipse cx="700" cy="320" rx="80" ry="30" fill="#ffebee" stroke="#e74c3c" stroke-width="2"/>
+                    <text x="700" y="325" text-anchor="middle" font-size="12" fill="#2c3e50" font-weight="bold">Generate Reports</text>
+                    
+                    <!-- Row 4: Support & Management -->
+                    <ellipse cx="300" cy="420" rx="80" ry="30" fill="#e3f2fd" stroke="#3498db" stroke-width="2"/>
+                    <text x="300" y="425" text-anchor="middle" font-size="12" fill="#2c3e50" font-weight="bold">Manage Profile</text>
+                    
+                    <ellipse cx="500" cy="420" rx="80" ry="30" fill="#e3f2fd" stroke="#3498db" stroke-width="2"/>
+                    <text x="500" y="420" text-anchor="middle" font-size="11" fill="#2c3e50" font-weight="bold">WhatsApp</text>
+                    <text x="500" y="432" text-anchor="middle" font-size="11" fill="#2c3e50" font-weight="bold">Support</text>
+                    
+                    <ellipse cx="700" cy="420" rx="80" ry="30" fill="#ffebee" stroke="#e74c3c" stroke-width="2"/>
+                    <text x="700" y="420" text-anchor="middle" font-size="11" fill="#2c3e50" font-weight="bold">Manage</text>
+                    <text x="700" y="432" text-anchor="middle" font-size="11" fill="#2c3e50" font-weight="bold">Inventory</text>
+                    
+                    <!-- Associations -->
+                    <defs>
+                        <marker id="arrow" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto">
+                            <path d="M0,0 L0,6 L9,3 z" fill="#2c3e50"/>
+                        </marker>
+                    </defs>
+                    
+                    <!-- Customer associations -->
+                    <line x1="130" y1="200" x2="220" y2="120" stroke="#2c3e50" stroke-width="2"/>
+                    <line x1="130" y1="220" x2="220" y2="220" stroke="#2c3e50" stroke-width="2"/>
+                    <line x1="130" y1="240" x2="220" y2="320" stroke="#2c3e50" stroke-width="2"/>
+                    <line x1="130" y1="260" x2="220" y2="420" stroke="#2c3e50" stroke-width="2"/>
+                    <line x1="140" y1="210" x2="420" y2="120" stroke="#2c3e50" stroke-width="2"/>
+                    <line x1="140" y1="230" x2="420" y2="220" stroke="#2c3e50" stroke-width="2"/>
+                    <line x1="140" y1="250" x2="420" y2="420" stroke="#2c3e50" stroke-width="2"/>
+                    
+                    <!-- Admin associations -->
+                    <line x1="870" y1="200" x2="780" y2="120" stroke="#2c3e50" stroke-width="2"/>
+                    <line x1="870" y1="220" x2="780" y2="220" stroke="#2c3e50" stroke-width="2"/>
+                    <line x1="870" y1="240" x2="780" y2="320" stroke="#2c3e50" stroke-width="2"/>
+                    <line x1="870" y1="260" x2="780" y2="420" stroke="#2c3e50" stroke-width="2"/>
+                    
+                    <!-- External Payment System -->
+                    <line x1="870" y1="500" x2="580" y2="320" stroke="#2c3e50" stroke-width="2"/>
+                    
+                    <!-- Include relationship: Place Order includes Verify Payment -->
+                    <line x1="500" y1="250" x2="500" y2="290" stroke="#2c3e50" stroke-width="2" stroke-dasharray="5,5" marker-end="url(#arrow)"/>
+                    <text x="520" y="270" font-size="10" fill="#2c3e50" font-style="italic">«include»</text>
+                    
+                    <!-- Extend relationship: Track Order extends Place Order -->
+                    <line x1="380" y1="300" x2="480" y2="240" stroke="#2c3e50" stroke-width="2" stroke-dasharray="5,5" marker-end="url(#arrow)"/>
+                    <text x="410" y="265" font-size="10" fill="#2c3e50" font-style="italic">«extend»</text>
+                    
+                    <!-- Legend -->
+                    <rect x="50" y="450" width="140" height="180" fill="#ecf0f1" stroke="#2c3e50" stroke-width="2" rx="5"/>
+                    <text x="120" y="475" text-anchor="middle" font-size="13" font-weight="bold" fill="#2c3e50">Legend</text>
+                    
+                    <line x1="60" y1="490" x2="100" y2="490" stroke="#2c3e50" stroke-width="2"/>
+                    <text x="110" y="495" font-size="11" fill="#2c3e50">Association</text>
+                    
+                    <line x1="60" y1="510" x2="100" y2="510" stroke="#2c3e50" stroke-width="2" stroke-dasharray="5,5" marker-end="url(#arrow)"/>
+                    <text x="110" y="515" font-size="11" fill="#2c3e50">Include/Extend</text>
+                    
+                    <ellipse cx="80" cy="540" rx="30" ry="15" fill="#e3f2fd" stroke="#3498db" stroke-width="2"/>
+                    <text x="120" y="545" font-size="11" fill="#2c3e50">Customer UC</text>
+                    
+                    <ellipse cx="80" cy="570" rx="30" ry="15" fill="#ffebee" stroke="#e74c3c" stroke-width="2"/>
+                    <text x="120" y="575" font-size="11" fill="#2c3e50">Admin UC</text>
+                    
+                    <ellipse cx="80" cy="600" rx="30" ry="15" fill="#f3e5f5" stroke="#9b59b6" stroke-width="2"/>
+                    <text x="120" y="605" font-size="11" fill="#2c3e50">External UC</text>
+                </svg>
+            </div><!-- end hidden SVG -->
+            
+            <div class="highlight-box">
+                <h4>Key Use Cases Identified:</h4>
+                <p><strong>Actors:</strong> Customer, Store Admin, Payment System, Delivery Service</p>
+                <p><strong>Customer Use Cases:</strong> Browse Products, Search Products (with «extend»), Login/logout (with «extend» Register Account), Add to Cart, Checkout, Place Order, Track Order, Update Profile, Customer Support</p>
+                <p><strong>Admin Use Cases:</strong> Manage Products, Manage Inventory, Customer Support, Manage Orders, Generate Reports, Schedule Delivery</p>
+                <p><strong>External System Use Cases:</strong> Process Payment (Payment System), Send Notifications</p>
+                <p><strong>Relationships:</strong> Checkout «include» Place Order, Place Order «include» Process Payment and Send Notifications</p>
+            </div>
+        </div>
+
+        <!-- Slide 6: System Architecture -->
+        <div class="slide">
+            <h2>6. System Architecture</h2>
+            
+            <h3>Logical System Architecture</h3>
+            <div class="diagram-container">
+                <svg width="1000" height="400" viewBox="0 0 1000 400" class="uml-diagram">
+                    <!-- Three-tier architecture -->
+                    
+                    <!-- Presentation Layer -->
+                    <rect x="50" y="50" width="900" height="80" fill="#ecf0f1" stroke="#2c3e50" stroke-width="2" rx="5"/>
+                    <text x="500" y="40" text-anchor="middle" font-size="16" font-weight="bold" fill="#2c3e50">Presentation Layer</text>
+                    
+                    <rect x="100" y="70" width="150" height="40" fill="#3498db" stroke="#2c3e50" stroke-width="1" rx="3"/>
+                    <text x="175" y="95" text-anchor="middle" font-size="12" fill="white">Mobile App</text>
+                    
+                    <rect x="300" y="70" width="150" height="40" fill="#3498db" stroke="#2c3e50" stroke-width="1" rx="3"/>
+                    <text x="375" y="95" text-anchor="middle" font-size="12" fill="white">Web Interface</text>
+                    
+                    <rect x="500" y="70" width="150" height="40" fill="#3498db" stroke="#2c3e50" stroke-width="1" rx="3"/>
+                    <text x="575" y="95" text-anchor="middle" font-size="12" fill="white">Admin Portal</text>
+                    
+                    <rect x="700" y="70" width="150" height="40" fill="#3498db" stroke="#2c3e50" stroke-width="1" rx="3"/>
+                    <text x="775" y="95" text-anchor="middle" font-size="12" fill="white">WhatsApp API</text>
+                    
+                    <!-- Business Logic Layer -->
+                    <rect x="50" y="180" width="900" height="80" fill="#e8f6ff" stroke="#2c3e50" stroke-width="2" rx="5"/>
+                    <text x="500" y="170" text-anchor="middle" font-size="16" font-weight="bold" fill="#2c3e50">Business Logic Layer</text>
+                    
+                    <rect x="80" y="200" width="130" height="40" fill="#e74c3c" stroke="#2c3e50" stroke-width="1" rx="3"/>
+                    <text x="145" y="225" text-anchor="middle" font-size="12" fill="white">Product Service</text>
+                    
+                    <rect x="230" y="200" width="130" height="40" fill="#e74c3c" stroke="#2c3e50" stroke-width="1" rx="3"/>
+                    <text x="295" y="225" text-anchor="middle" font-size="12" fill="white">Order Service</text>
+                    
+                    <rect x="380" y="200" width="130" height="40" fill="#e74c3c" stroke="#2c3e50" stroke-width="1" rx="3"/>
+                    <text x="445" y="225" text-anchor="middle" font-size="12" fill="white">User Service</text>
+                    
+                    <rect x="530" y="200" width="130" height="40" fill="#e74c3c" stroke="#2c3e50" stroke-width="1" rx="3"/>
+                    <text x="595" y="225" text-anchor="middle" font-size="12" fill="white">Payment Service</text>
+                    
+                    <rect x="680" y="200" width="130" height="40" fill="#e74c3c" stroke="#2c3e50" stroke-width="1" rx="3"/>
+                    <text x="745" y="225" text-anchor="middle" font-size="12" fill="white">Notification Service</text>
+                    
+                    <!-- Data Access Layer -->
+                    <rect x="50" y="310" width="900" height="80" fill="#f39c12" stroke="#2c3e50" stroke-width="2" rx="5"/>
+                    <text x="500" y="300" text-anchor="middle" font-size="16" font-weight="bold" fill="#2c3e50">Data Access Layer</text>
+                    
+                    <rect x="150" y="330" width="120" height="40" fill="#d68910" stroke="#2c3e50" stroke-width="1" rx="3"/>
+                    <text x="210" y="355" text-anchor="middle" font-size="12" fill="white">MySQL Database</text>
+                    
+                    <rect x="300" y="330" width="120" height="40" fill="#d68910" stroke="#2c3e50" stroke-width="1" rx="3"/>
+                    <text x="360" y="355" text-anchor="middle" font-size="12" fill="white">File Storage</text>
+                    
+                    <rect x="450" y="330" width="120" height="40" fill="#d68910" stroke="#2c3e50" stroke-width="1" rx="3"/>
+                    <text x="510" y="355" text-anchor="middle" font-size="12" fill="white">Cache Layer</text>
+                    
+                    <rect x="600" y="330" width="120" height="40" fill="#d68910" stroke="#2c3e50" stroke-width="1" rx="3"/>
+                    <text x="660" y="355" text-anchor="middle" font-size="12" fill="white">Backup Storage</text>
+                    
+                    <!-- Connection arrows -->
+                    <line x1="175" y1="110" x2="145" y2="200" stroke="#2c3e50" stroke-width="2" marker-end="url(#arrowhead)"/>
+                    <line x1="375" y1="110" x2="295" y2="200" stroke="#2c3e50" stroke-width="2" marker-end="url(#arrowhead)"/>
+                    <line x1="575" y1="110" x2="445" y2="200" stroke="#2c3e50" stroke-width="2" marker-end="url(#arrowhead)"/>
+                    <line x1="145" y1="240" x2="210" y2="330" stroke="#2c3e50" stroke-width="2" marker-end="url(#arrowhead)"/>
+                    <line x1="295" y1="240" x2="360" y2="330" stroke="#2c3e50" stroke-width="2" marker-end="url(#arrowhead)"/>
+                    
+                    <!-- Arrow marker definition -->
+                    <defs>
+                        <marker id="arrowhead" markerWidth="10" markerHeight="7" 
+                         refX="0" refY="3.5" orient="auto">
+                          <polygon points="0 0, 10 3.5, 0 7" fill="#2c3e50" />
+                        </marker>
+                    </defs>
+                </svg>
+            </div>
+            
+            <h3>Physical System Design</h3>
+            <table>
+                <tr>
+                    <th>Component</th>
+                    <th>Specification</th>
+                    <th>Purpose</th>
+                </tr>
+                <tr>
+                    <td>Web Server</td>
+                    <td>Apache/Nginx on Ubuntu 20.04</td>
+                    <td>Host e-commerce platform</td>
+                </tr>
+                <tr>
+                    <td>Application Server</td>
+                    <td>PHP 8.0+ with WooCommerce</td>
+                    <td>Business logic processing</td>
+                </tr>
+                <tr>
+                    <td>Database Server</td>
+                    <td>MySQL 8.0, 2GB RAM minimum</td>
+                    <td>Store all system data</td>
+                </tr>
+                <tr>
+                    <td>Cloud Hosting</td>
+                    <td>AWS/DigitalOcean VPS</td>
+                    <td>Scalable infrastructure</td>
+                </tr>
+                <tr>
+                    <td>Content Delivery</td>
+                    <td>CloudFlare CDN</td>
+                    <td>Fast image/content delivery</td>
+                </tr>
+                <tr>
+                    <td>Backup System</td>
+                    <td>Daily automated backups</td>
+                    <td>Data protection</td>
+                </tr>
+            </table>
+        </div>
+
+        <!-- Slide 7: Data Flow Diagram -->
+        <div class="slide">
+            <h2>7. Data Flow Diagram (Level 0)</h2>
+            
+            <div class="diagram-container">
+                <svg width="1000" height="600" viewBox="0 0 1000 600" class="uml-diagram">
+                    <!-- External Entities -->
+                    <rect x="50" y="100" width="100" height="60" fill="#3498db" stroke="#2c3e50" stroke-width="2"/>
+                    <text x="100" y="135" text-anchor="middle" font-size="14" fill="white" font-weight="bold">Customer</text>
+                    
+                    <rect x="850" y="100" width="100" height="60" fill="#3498db" stroke="#2c3e50" stroke-width="2"/>
+                    <text x="900" y="135" text-anchor="middle" font-size="14" fill="white" font-weight="bold">Administrator</text>
+                    
+                    <rect x="50" y="450" width="100" height="60" fill="#3498db" stroke="#2c3e50" stroke-width="2"/>
+                    <text x="100" y="485" text-anchor="middle" font-size="14" fill="white" font-weight="bold">Payment System</text>
+                    
+                    <rect x="850" y="450" width="100" height="60" fill="#3498db" stroke="#2c3e50" stroke-width="2"/>
+                    <text x="900" y="485" text-anchor="middle" font-size="14" fill="white" font-weight="bold">Delivery Service</text>
+                    
+                    <!-- Central Process -->
+                    <circle cx="500" cy="300" r="80" fill="#e74c3c" stroke="#2c3e50" stroke-width="3"/>
+                    <text x="500" y="290" text-anchor="middle" font-size="14" fill="white" font-weight="bold">LuxeScent</text>
+                    <text x="500" y="310" text-anchor="middle" font-size="14" fill="white" font-weight="bold">Online System</text>
+                    
+                    <!-- Data Stores -->
+                    <rect x="250" y="50" width="150" height="40" fill="none" stroke="#2c3e50" stroke-width="2"/>
+                    <text x="325" y="75" text-anchor="middle" font-size="12" fill="#2c3e50">D1: Product Database</text>
+                    
+                    <rect x="600" y="50" width="150" height="40" fill="none" stroke="#2c3e50" stroke-width="2"/>
+                    <text x="675" y="75" text-anchor="middle" font-size="12" fill="#2c3e50">D2: Customer Database</text>
+                    
+                    <rect x="250" y="520" width="150" height="40" fill="none" stroke="#2c3e50" stroke-width="2"/>
+                    <text x="325" y="545" text-anchor="middle" font-size="12" fill="#2c3e50">D3: Order Database</text>
+                    
+                    <rect x="600" y="520" width="150" height="40" fill="none" stroke="#2c3e50" stroke-width="2"/>
+                    <text x="675" y="545" text-anchor="middle" font-size="12" fill="#2c3e50">D4: Inventory Database</text>
+                    
+                    <!-- Data Flows -->
+                    <!-- Customer flows -->
+                    <line x1="150" y1="120" x2="420" y2="280" stroke="#2c3e50" stroke-width="2" marker-end="url(#arrowhead)"/>
+                    <text x="250" y="180" font-size="11" fill="#2c3e50">Product requests</text>
+                    
+                    <line x1="440" y1="260" x2="150" y2="140" stroke="#2c3e50" stroke-width="2" marker-end="url(#arrowhead)"/>
+                    <text x="250" y="200" font-size="11" fill="#2c3e50">Product catalogue</text>
+                    
+                    <line x1="150" y1="140" x2="450" y2="240" stroke="#2c3e50" stroke-width="2" marker-end="url(#arrowhead)"/>
+                    <text x="280" y="170" font-size="11" fill="#2c3e50">Order details</text>
+                    
+                    <line x1="420" y1="320" x2="150" y2="150" stroke="#2c3e50" stroke-width="2" marker-end="url(#arrowhead)"/>
+                    <text x="250" y="240" font-size="11" fill="#2c3e50">Order confirmation</text>
+                    
+                    <!-- Admin flows -->
+                    <line x1="850" y1="130" x2="580" y2="280" stroke="#2c3e50" stroke-width="2" marker-end="url(#arrowhead)"/>
+                    <text x="720" y="190" font-size="11" fill="#2c3e50">Product management</text>
+                    
+                    <line x1="550" y1="240" x2="850" y2="140" stroke="#2c3e50" stroke-width="2" marker-end="url(#arrowhead)"/>
+                    <text x="720" y="170" font-size="11" fill="#2c3e50">Sales reports</text>
+                    
+                    <!-- Payment system flows -->
+                    <line x1="150" y1="460" x2="430" y2="350" stroke="#2c3e50" stroke-width="2" marker-end="url(#arrowhead)"/>
+                    <text x="250" y="420" font-size="11" fill="#2c3e50">Payment verification</text>
+                    
+                    <line x1="470" y1="370" x2="150" y2="480" stroke="#2c3e50" stroke-width="2" marker-end="url(#arrowhead)"/>
+                    <text x="280" y="440" font-size="11" fill="#2c3e50">Payment request</text>
+                    
+                    <!-- Delivery flows -->
+                    <line x1="580" y1="350" x2="850" y2="470" stroke="#2c3e50" stroke-width="2" marker-end="url(#arrowhead)"/>
+                    <text x="720" y="420" font-size="11" fill="#2c3e50">Delivery instructions</text>
+                    
+                    <line x1="850" y1="490" x2="550" y2="370" stroke="#2c3e50" stroke-width="2" marker-end="url(#arrowhead)"/>
+                    <text x="720" y="450" font-size="11" fill="#2c3e50">Delivery status</text>
+                    
+                    <!-- Data store connections -->
+                    <line x1="450" y1="250" x2="325" y2="90" stroke="#2c3e50" stroke-width="2" marker-end="url(#arrowhead)"/>
+                    <line x1="325" y1="90" x2="480" y2="250" stroke="#2c3e50" stroke-width="2" marker-end="url(#arrowhead)"/>
+                    
+                    <line x1="550" y1="250" x2="675" y2="90" stroke="#2c3e50" stroke-width="2" marker-end="url(#arrowhead)"/>
+                    <line x1="675" y1="90" x2="520" y2="250" stroke="#2c3e50" stroke-width="2" marker-end="url(#arrowhead)"/>
+                    
+                    <line x1="450" y1="350" x2="325" y2="520" stroke="#2c3e50" stroke-width="2" marker-end="url(#arrowhead)"/>
+                    <line x1="325" y1="520" x2="480" y2="350" stroke="#2c3e50" stroke-width="2" marker-end="url(#arrowhead)"/>
+                    
+                    <line x1="550" y1="350" x2="675" y2="520" stroke="#2c3e50" stroke-width="2" marker-end="url(#arrowhead)"/>
+                    <line x1="675" y1="520" x2="520" y2="350" stroke="#2c3e50" stroke-width="2" marker-end="url(#arrowhead)"/>
+                </svg>
+            </div>
+            
+            <div class="highlight-box">
+                <h4>Key Data Flows Identified:</h4>
+                <p><strong>Customer Interactions:</strong> Product browsing, order placement, payment verification, delivery tracking</p>
+                <p><strong>Administrator Functions:</strong> Product management, inventory control, order processing, report generation</p>
+                <p><strong>External Systems:</strong> Payment verification (EcoCash/OneMoney), delivery coordination with courier services</p>
+            </div>
+        </div>
+
+        <!-- Slide 8: Entity Relationship Diagram -->
+        <div class="slide">
+            <h2>8. Entity Relationship Diagram</h2>
+            
+            <div class="diagram-container">
+                <img src="LuxeScent Online - Entity Relationship Diagram.png" alt="Entity Relationship Diagram" class="uml-diagram" style="max-width: 100%; height: auto;">
+            </div>
+
+            <div style="display: none;">
+                <!-- Original SVG hidden -->
+                <svg width="1000" height="600" viewBox="0 0 1000 600" class="uml-diagram">
+                    <!-- Customer Entity -->
+                    <rect x="50" y="50" width="120" height="100" fill="#e8f6ff" stroke="#2c3e50" stroke-width="2"/>
+                    <text x="110" y="40" text-anchor="middle" font-size="14" font-weight="bold" fill="#2c3e50">Customer</text>
+                    <text x="60" y="70" font-size="11" fill="#2c3e50">customer_id (PK)</text>
+                    <text x="60" y="85" font-size="11" fill="#2c3e50">email</text>
+                    <text x="60" y="100" font-size="11" fill="#2c3e50">phone</text>
+                    <text x="60" y="115" font-size="11" fill="#2c3e50">name</text>
+                    <text x="60" y="130" font-size="11" fill="#2c3e50">address</text>
+                    <text x="60" y="145" font-size="11" fill="#2c3e50">created_date</text>
+                    
+                    <!-- Order Entity -->
+                    <rect x="250" y="200" width="120" height="120" fill="#e8f6ff" stroke="#2c3e50" stroke-width="2"/>
+                    <text x="310" y="190" text-anchor="middle" font-size="14" font-weight="bold" fill="#2c3e50">Order</text>
+                    <text x="260" y="220" font-size="11" fill="#2c3e50">order_id (PK)</text>
+                    <text x="260" y="235" font-size="11" fill="#2c3e50">customer_id (FK)</text>
+                    <text x="260" y="250" font-size="11" fill="#2c3e50">order_date</text>
+                    <text x="260" y="265" font-size="11" fill="#2c3e50">total_amount</text>
+                    <text x="260" y="280" font-size="11" fill="#2c3e50">status</text>
+                    <text x="260" y="295" font-size="11" fill="#2c3e50">delivery_address</text>
+                    <text x="260" y="310" font-size="11" fill="#2c3e50">payment_status</text>
+                    
+                    <!-- Product Entity -->
+                    <rect x="550" y="50" width="120" height="140" fill="#e8f6ff" stroke="#2c3e50" stroke-width="2"/>
+                    <text x="610" y="40" text-anchor="middle" font-size="14" font-weight="bold" fill="#2c3e50">Product</text>
+                    <text x="560" y="70" font-size="11" fill="#2c3e50">product_id (PK)</text>
+                    <text x="560" y="85" font-size="11" fill="#2c3e50">name</text>
+                    <text x="560" y="100" font-size="11" fill="#2c3e50">brand</text>
+                    <text x="560" y="115" font-size="11" fill="#2c3e50">description</text>
+                    <text x="560" y="130" font-size="11" fill="#2c3e50">price</text>
+                    <text x="560" y="145" font-size="11" fill="#2c3e50">category</text>
+                    <text x="560" y="160" font-size="11" fill="#2c3e50">image_url</text>
+                    <text x="560" y="175" font-size="11" fill="#2c3e50">created_date</text>
+                    
+                    <!-- Order_Item Entity (Associative) -->
+                    <rect x="400" y="250" width="120" height="100" fill="#fff2e8" stroke="#2c3e50" stroke-width="2"/>
+                    <text x="460" y="240" text-anchor="middle" font-size="14" font-weight="bold" fill="#2c3e50">Order_Item</text>
+                    <text x="410" y="270" font-size="11" fill="#2c3e50">order_id (PK,FK)</text>
+                    <text x="410" y="285" font-size="11" fill="#2c3e50">product_id (PK,FK)</text>
+                    <text x="410" y="300" font-size="11" fill="#2c3e50">quantity</text>
+                    <text x="410" y="315" font-size="11" fill="#2c3e50">unit_price</text>
+                    <text x="410" y="330" font-size="11" fill="#2c3e50">subtotal</text>
+                    
+                    <!-- Inventory Entity -->
+                    <rect x="750" y="200" width="120" height="100" fill="#e8f6ff" stroke="#2c3e50" stroke-width="2"/>
+                    <text x="810" y="190" text-anchor="middle" font-size="14" font-weight="bold" fill="#2c3e50">Inventory</text>
+                    <text x="760" y="220" font-size="11" fill="#2c3e50">inventory_id (PK)</text>
+                    <text x="760" y="235" font-size="11" fill="#2c3e50">product_id (FK)</text>
+                    <text x="760" y="250" font-size="11" fill="#2c3e50">stock_quantity</text>
+                    <text x="760" y="265" font-size="11" fill="#2c3e50">reorder_level</text>
+                    <text x="760" y="280" font-size="11" fill="#2c3e50">last_updated</text>
+                    
+                    <!-- Payment Entity -->
+                    <rect x="50" y="400" width="120" height="120" fill="#e8f6ff" stroke="#2c3e50" stroke-width="2"/>
+                    <text x="110" y="390" text-anchor="middle" font-size="14" font-weight="bold" fill="#2c3e50">Payment</text>
+                    <text x="60" y="420" font-size="11" fill="#2c3e50">payment_id (PK)</text>
+                    <text x="60" y="435" font-size="11" fill="#2c3e50">order_id (FK)</text>
+                    <text x="60" y="450" font-size="11" fill="#2c3e50">payment_method</text>
+                    <text x="60" y="465" font-size="11" fill="#2c3e50">amount</text>
+                    <text x="60" y="480" font-size="11" fill="#2c3e50">status</text>
+                    <text x="60" y="495" font-size="11" fill="#2c3e50">transaction_ref</text>
+                    <text x="60" y="510" font-size="11" fill="#2c3e50">payment_date</text>
+                    
+                    <!-- Admin Entity -->
+                    <rect x="750" y="400" width="120" height="100" fill="#e8f6ff" stroke="#2c3e50" stroke-width="2"/>
+                    <text x="810" y="390" text-anchor="middle" font-size="14" font-weight="bold" fill="#2c3e50">Admin</text>
+                    <text x="760" y="420" font-size="11" fill="#2c3e50">admin_id (PK)</text>
+                    <text x="760" y="435" font-size="11" fill="#2c3e50">username</text>
+                    <text x="760" y="450" font-size="11" fill="#2c3e50">password_hash</text>
+                    <text x="760" y="465" font-size="11" fill="#2c3e50">email</text>
+                    <text x="760" y="480" font-size="11" fill="#2c3e50">role</text>
+                    <text x="760" y="495" font-size="11" fill="#2c3e50">last_login</text>
+                    
+                    <!-- Relationships -->
+                    <!-- Customer-Order (1:M) -->
+                    <line x1="170" y1="120" x2="250" y2="200" stroke="#2c3e50" stroke-width="2"/>
+                    <text x="200" y="160" font-size="11" fill="#2c3e50" transform="rotate(-35 200 160)">Places</text>
+                    <circle cx="180" cy="140" r="3" fill="#2c3e50"/>
+                    <text x="235" y="185" font-size="10" fill="#2c3e50">M</text>
+                    <text x="175" y="135" font-size="10" fill="#2c3e50">1</text>
+                    
+                    <!-- Order-OrderItem (1:M) -->
+                    <line x1="370" y1="260" x2="400" y2="280" stroke="#2c3e50" stroke-width="2"/>
+                    <circle cx="385" cy="270" r="3" fill="#2c3e50"/>
+                    <text x="395" y="265" font-size="10" fill="#2c3e50">M</text>
+                    <text x="375" y="265" font-size="10" fill="#2c3e50">1</text>
+                    
+                    <!-- Product-OrderItem (1:M) -->
+                    <line x1="550" y1="150" x2="480" y2="250" stroke="#2c3e50" stroke-width="2"/>
+                    <circle cx="515" cy="200" r="3" fill="#2c3e50"/>
+                    <text x="485" y="235" font-size="10" fill="#2c3e50">M</text>
+                    <text x="535" y="165" font-size="10" fill="#2c3e50">1</text>
+                    
+                    <!-- Product-Inventory (1:1) -->
+                    <line x1="670" y1="150" x2="750" y2="220" stroke="#2c3e50" stroke-width="2"/>
+                    <text x="700" y="180" font-size="11" fill="#2c3e50" transform="rotate(35 700 180)">Has</text>
+                    <text x="735" y="205" font-size="10" fill="#2c3e50">1</text>
+                    <text x="675" y="165" font-size="10" fill="#2c3e50">1</text>
+                    
+                    <!-- Order-Payment (1:1) -->
+                    <line x1="250" y1="320" x2="170" y2="400" stroke="#2c3e50" stroke-width="2"/>
+                    <text x="200" y="360" font-size="11" fill="#2c3e50" transform="rotate(-45 200 360)">Pays</text>
+                    <text x="175" y="385" font-size="10" fill="#2c3e50">1</text>
+                    <text x="235" y="325" font-size="10" fill="#2c3e50">1</text>
+                </svg>
+            </div><!-- end hidden SVG -->
+            
+            <div class="highlight-box">
+                <h4>Key Entities & Relationships:</h4>
+                <p><strong>Core Entities:</strong> Customer, Order, Product, Order_Item (associative), Inventory, Payment, Admin</p>
+                <p><strong>Relationships:</strong> Customer places Orders (1:M), Orders contain Products through Order_Items (M:N), Products have Inventory (1:1), Orders have Payments (1:1)</p>
+                <p><strong>Key Features:</strong> Supports multiple products per order, inventory tracking, payment verification, admin management</p>
+            </div>
+        </div>
+
+        <!-- Slide 9: Class Diagram -->
+        <div class="slide">
+            <h2>9. UML Class Diagram</h2>
+            
+            <div class="diagram-section">
+
+                <div class="diagram-container">
+                    <svg width="1200" height="900" viewBox="0 0 1200 900" style="max-width: 100%; height: auto;">
+                        <!-- Title -->
+                        <text x="600" y="25" text-anchor="middle" font-size="18" font-weight="bold" fill="#2c3e50">LuxeScent Online - Complete UML Class Diagram</text>
+                        
+                        <!-- Customer Class -->
+                        <g id="customer-class">
+                            <rect x="50" y="50" width="220" height="240" fill="#e3f2fd" stroke="#2c3e50" stroke-width="2"/>
+                            <rect x="50" y="50" width="220" height="35" fill="#2196f3" stroke="#2c3e50" stroke-width="2"/>
+                            <text x="160" y="72" text-anchor="middle" font-size="14" font-weight="bold" fill="white">Customer</text>
+                            
+                            <!-- Attributes -->
+                            <text x="60" y="100" font-size="11" fill="#2c3e50">- customerID: int</text>
+                            <text x="60" y="115" font-size="11" fill="#2c3e50">- firstName: string</text>
+                            <text x="60" y="130" font-size="11" fill="#2c3e50">- lastName: string</text>
+                            <text x="60" y="145" font-size="11" fill="#2c3e50">- email: string</text>
+                            <text x="60" y="160" font-size="11" fill="#2c3e50">- phone: string</text>
+                            <text x="60" y="175" font-size="11" fill="#2c3e50">- address: string</text>
+                            <text x="60" y="190" font-size="11" fill="#2c3e50">- city: string</text>
+                            <text x="60" y="205" font-size="11" fill="#2c3e50">- dateRegistered: date</text>
+                            <text x="60" y="220" font-size="11" fill="#2c3e50">- isActive: boolean</text>
+                            
+                            <line x1="50" y1="230" x2="270" y2="230" stroke="#2c3e50" stroke-width="1"/>
+                            
+                            <!-- Methods -->
+                            <text x="60" y="245" font-size="11" fill="#2c3e50">+ register(): bool</text>
+                            <text x="60" y="260" font-size="11" fill="#2c3e50">+ login(): bool</text>
+                            <text x="60" y="275" font-size="11" fill="#2c3e50">+ updateProfile(): void</text>
+                        </g>
+                        
+                        <!-- Order Class -->
+                        <g id="order-class">
+                            <rect x="350" y="50" width="240" height="280" fill="#fff3e0" stroke="#2c3e50" stroke-width="2"/>
+                            <rect x="350" y="50" width="240" height="35" fill="#ff9800" stroke="#2c3e50" stroke-width="2"/>
+                            <text x="470" y="72" text-anchor="middle" font-size="14" font-weight="bold" fill="white">Order</text>
+                            
+                            <!-- Attributes -->
+                            <text x="360" y="100" font-size="11" fill="#2c3e50">- orderID: int</text>
+                            <text x="360" y="115" font-size="11" fill="#2c3e50">- customerID: int</text>
+                            <text x="360" y="130" font-size="11" fill="#2c3e50">- orderDate: date</text>
+                            <text x="360" y="145" font-size="11" fill="#2c3e50">- totalAmount: decimal</text>
+                            <text x="360" y="160" font-size="11" fill="#2c3e50">- deliveryFee: decimal</text>
+                            <text x="360" y="175" font-size="11" fill="#2c3e50">- orderStatus: string</text>
+                            <text x="360" y="190" font-size="11" fill="#2c3e50">- deliveryAddress: string</text>
+                            <text x="360" y="205" font-size="11" fill="#2c3e50">- deliveryCity: string</text>
+                            <text x="360" y="220" font-size="11" fill="#2c3e50">- customerNotes: string</text>
+                            
+                            <line x1="350" y1="230" x2="590" y2="230" stroke="#2c3e50" stroke-width="1"/>
+                            
+                            <!-- Methods -->
+                            <text x="360" y="245" font-size="11" fill="#2c3e50">+ createOrder(): bool</text>
+                            <text x="360" y="260" font-size="11" fill="#2c3e50">+ calculateTotal(): decimal</text>
+                            <text x="360" y="275" font-size="11" fill="#2c3e50">+ updateStatus(status: string): void</text>
+                            <text x="360" y="290" font-size="11" fill="#2c3e50">+ verifyPayment(): bool</text>
+                            <text x="360" y="305" font-size="11" fill="#2c3e50">+ scheduleDelivery(): void</text>
+                            <text x="360" y="320" font-size="11" fill="#2c3e50">+ sendConfirmation(): void</text>
+                        </g>
+                        
+                        <!-- Payment Class -->
+                        <g id="payment-class">
+                            <rect x="50" y="350" width="220" height="220" fill="#f3e5f5" stroke="#2c3e50" stroke-width="2"/>
+                            <rect x="50" y="350" width="220" height="35" fill="#9c27b0" stroke="#2c3e50" stroke-width="2"/>
+                            <text x="160" y="372" text-anchor="middle" font-size="14" font-weight="bold" fill="white">Payment</text>
+                            
+                            <!-- Attributes -->
+                            <text x="60" y="400" font-size="11" fill="#2c3e50">- paymentID: int</text>
+                            <text x="60" y="415" font-size="11" fill="#2c3e50">- orderID: int</text>
+                            <text x="60" y="430" font-size="11" fill="#2c3e50">- paymentMethod: string</text>
+                            <text x="60" y="445" font-size="11" fill="#2c3e50">- paymentStatus: string</text>
+                            <text x="60" y="460" font-size="11" fill="#2c3e50">- transactionRef: string</text>
+                            <text x="60" y="475" font-size="11" fill="#2c3e50">- amount: decimal</text>
+                            <text x="60" y="490" font-size="11" fill="#2c3e50">- paymentDate: date</text>
+                            <text x="60" y="505" font-size="11" fill="#2c3e50">- mobileNumber: string</text>
+                            
+                            <line x1="50" y1="515" x2="270" y2="515" stroke="#2c3e50" stroke-width="1"/>
+                            
+                            <!-- Methods -->
+                            <text x="60" y="530" font-size="11" fill="#2c3e50">+ processEcoCash(): bool</text>
+                            <text x="60" y="545" font-size="11" fill="#2c3e50">+ processOneMoney(): bool</text>
+                            <text x="60" y="560" font-size="11" fill="#2c3e50">+ processBankCard(): bool</text>
+                        </g>
+                        
+                        <!-- Product Class -->
+                        <g id="product-class">
+                            <rect x="670" y="50" width="220" height="260" fill="#e8f5e9" stroke="#2c3e50" stroke-width="2"/>
+                            <rect x="670" y="50" width="220" height="35" fill="#4caf50" stroke="#2c3e50" stroke-width="2"/>
+                            <text x="780" y="72" text-anchor="middle" font-size="14" font-weight="bold" fill="white">Product</text>
+                            
+                            <!-- Attributes -->
+                            <text x="680" y="100" font-size="11" fill="#2c3e50">- productID: int</text>
+                            <text x="680" y="115" font-size="11" fill="#2c3e50">- productName: string</text>
+                            <text x="680" y="130" font-size="11" fill="#2c3e50">- description: string</text>
+                            <text x="680" y="145" font-size="11" fill="#2c3e50">- price: decimal</text>
+                            <text x="680" y="160" font-size="11" fill="#2c3e50">- size: string</text>
+                            <text x="680" y="175" font-size="11" fill="#2c3e50">- imageURL: string</text>
+                            <text x="680" y="190" font-size="11" fill="#2c3e50">- categoryID: int</text>
+                            <text x="680" y="205" font-size="11" fill="#2c3e50">- brandID: int</text>
+                            <text x="680" y="220" font-size="11" fill="#2c3e50">- dateAdded: date</text>
+                            <text x="680" y="235" font-size="11" fill="#2c3e50">- isActive: boolean</text>
+                            
+                            <line x1="670" y1="245" x2="890" y2="245" stroke="#2c3e50" stroke-width="1"/>
+                            
+                            <!-- Methods -->
+                            <text x="680" y="260" font-size="11" fill="#2c3e50">+ getDetails(): ProductInfo</text>
+                            <text x="680" y="275" font-size="11" fill="#2c3e50">+ updatePrice(price: decimal): void</text>
+                            <text x="680" y="290" font-size="11" fill="#2c3e50">+ checkAvailability(): bool</text>
+                            <text x="680" y="305" font-size="11" fill="#2c3e50">+ applyDiscount(percent: int): void</text>
+                        </g>
+                        
+                        <!-- OrderItem Class (Associative) -->
+                        <g id="orderitem-class">
+                            <rect x="670" y="370" width="220" height="180" fill="#fce4ec" stroke="#2c3e50" stroke-width="2"/>
+                            <rect x="670" y="370" width="220" height="35" fill="#e91e63" stroke="#2c3e50" stroke-width="2"/>
+                            <text x="780" y="392" text-anchor="middle" font-size="14" font-weight="bold" fill="white">OrderItem</text>
+                            
+                            <!-- Attributes -->
+                            <text x="680" y="420" font-size="11" fill="#2c3e50">- orderItemID: int</text>
+                            <text x="680" y="435" font-size="11" fill="#2c3e50">- orderID: int</text>
+                            <text x="680" y="450" font-size="11" fill="#2c3e50">- productID: int</text>
+                            <text x="680" y="465" font-size="11" fill="#2c3e50">- quantity: int</text>
+                            <text x="680" y="480" font-size="11" fill="#2c3e50">- unitPrice: decimal</text>
+                            <text x="680" y="495" font-size="11" fill="#2c3e50">- subtotal: decimal</text>
+                            
+                            <line x1="670" y1="505" x2="890" y2="505" stroke="#2c3e50" stroke-width="1"/>
+                            
+                            <!-- Methods -->
+                            <text x="680" y="520" font-size="11" fill="#2c3e50">+ calculateSubtotal(): decimal</text>
+                            <text x="680" y="535" font-size="11" fill="#2c3e50">+ updateQuantity(qty: int): void</text>
+                        </g>
+                        
+                        <!-- Inventory Class -->
+                        <g id="inventory-class">
+                            <rect x="950" y="50" width="220" height="200" fill="#fff9c4" stroke="#2c3e50" stroke-width="2"/>
+                            <rect x="950" y="50" width="220" height="35" fill="#fbc02d" stroke="#2c3e50" stroke-width="2"/>
+                            <text x="1060" y="72" text-anchor="middle" font-size="14" font-weight="bold" fill="white">Inventory</text>
+                            
+                            <!-- Attributes -->
+                            <text x="960" y="100" font-size="11" fill="#2c3e50">- inventoryID: int</text>
+                            <text x="960" y="115" font-size="11" fill="#2c3e50">- productID: int</text>
+                            <text x="960" y="130" font-size="11" fill="#2c3e50">- stockLevel: int</text>
+                            <text x="960" y="145" font-size="11" fill="#2c3e50">- reorderLevel: int</text>
+                            <text x="960" y="160" font-size="11" fill="#2c3e50">- lastUpdated: date</text>
+                            <text x="960" y="175" font-size="11" fill="#2c3e50">- location: string</text>
+                            <text x="960" y="190" font-size="11" fill="#2c3e50">- isAvailable: boolean</text>
+                            
+                            <line x1="950" y1="200" x2="1170" y2="200" stroke="#2c3e50" stroke-width="1"/>
+                            
+                            <!-- Methods -->
+                            <text x="960" y="215" font-size="11" fill="#2c3e50">+ updateStock(qty: int): void</text>
+                            <text x="960" y="230" font-size="11" fill="#2c3e50">+ checkReorderLevel(): bool</text>
+                            <text x="960" y="245" font-size="11" fill="#2c3e50">+ validateStock(qty: int): bool</text>
+                        </g>
+                        
+                        <!-- Category Class -->
+                        <g id="category-class">
+                            <rect x="950" y="300" width="220" height="140" fill="#e1f5fe" stroke="#2c3e50" stroke-width="2"/>
+                            <rect x="950" y="300" width="220" height="35" fill="#0288d1" stroke="#2c3e50" stroke-width="2"/>
+                            <text x="1060" y="322" text-anchor="middle" font-size="14" font-weight="bold" fill="white">Category</text>
+                            
+                            <!-- Attributes -->
+                            <text x="960" y="350" font-size="11" fill="#2c3e50">- categoryID: int</text>
+                            <text x="960" y="365" font-size="11" fill="#2c3e50">- categoryName: string</text>
+                            <text x="960" y="380" font-size="11" fill="#2c3e50">- description: string</text>
+                            <text x="960" y="395" font-size="11" fill="#2c3e50">- isActive: boolean</text>
+                            
+                            <line x1="950" y1="405" x2="1170" y2="405" stroke="#2c3e50" stroke-width="1"/>
+                            
+                            <!-- Methods -->
+                            <text x="960" y="420" font-size="11" fill="#2c3e50">+ getProducts(): Product[]</text>
+                            <text x="960" y="435" font-size="11" fill="#2c3e50">+ addProduct(p: Product): void</text>
+                        </g>
+                        
+                        <!-- Brand Class -->
+                        <g id="brand-class">
+                            <rect x="950" y="490" width="220" height="160" fill="#fce4ec" stroke="#2c3e50" stroke-width="2"/>
+                            <rect x="950" y="490" width="220" height="35" fill="#c2185b" stroke="#2c3e50" stroke-width="2"/>
+                            <text x="1060" y="512" text-anchor="middle" font-size="14" font-weight="bold" fill="white">Brand</text>
+                            
+                            <!-- Attributes -->
+                            <text x="960" y="540" font-size="11" fill="#2c3e50">- brandID: int</text>
+                            <text x="960" y="555" font-size="11" fill="#2c3e50">- brandName: string</text>
+                            <text x="960" y="570" font-size="11" fill="#2c3e50">- description: string</text>
+                            <text x="960" y="585" font-size="11" fill="#2c3e50">- countryOrigin: string</text>
+                            <text x="960" y="600" font-size="11" fill="#2c3e50">- isActive: boolean</text>
+                            
+                            <line x1="950" y1="610" x2="1170" y2="610" stroke="#2c3e50" stroke-width="1"/>
+                            
+                            <!-- Methods -->
+                            <text x="960" y="625" font-size="11" fill="#2c3e50">+ getProducts(): Product[]</text>
+                            <text x="960" y="640" font-size="11" fill="#2c3e50">+ updateInfo(): void</text>
+                        </g>
+                        
+                        <!-- Delivery Class -->
+                        <g id="delivery-class">
+                            <rect x="350" y="400" width="240" height="200" fill="#e0f2f1" stroke="#2c3e50" stroke-width="2"/>
+                            <rect x="350" y="400" width="240" height="35" fill="#00897b" stroke="#2c3e50" stroke-width="2"/>
+                            <text x="470" y="422" text-anchor="middle" font-size="14" font-weight="bold" fill="white">Delivery</text>
+                            
+                            <!-- Attributes -->
+                            <text x="360" y="450" font-size="11" fill="#2c3e50">- deliveryID: int</text>
+                            <text x="360" y="465" font-size="11" fill="#2c3e50">- orderID: int</text>
+                            <text x="360" y="480" font-size="11" fill="#2c3e50">- deliveryStatus: string</text>
+                            <text x="360" y="495" font-size="11" fill="#2c3e50">- scheduledDate: date</text>
+                            <text x="360" y="510" font-size="11" fill="#2c3e50">- actualDate: date</text>
+                            <text x="360" y="525" font-size="11" fill="#2c3e50">- courierName: string</text>
+                            <text x="360" y="540" font-size="11" fill="#2c3e50">- trackingNumber: string</text>
+                            <text x="360" y="555" font-size="11" fill="#2c3e50">- deliveryNotes: string</text>
+                            
+                            <line x1="350" y1="565" x2="590" y2="565" stroke="#2c3e50" stroke-width="1"/>
+                            
+                            <!-- Methods -->
+                            <text x="360" y="580" font-size="11" fill="#2c3e50">+ scheduleDelivery(): void</text>
+                            <text x="360" y="595" font-size="11" fill="#2c3e50">+ updateStatus(status: string): void</text>
+                        </g>
+                        
+                        <!-- Relationships -->
+                        <defs>
+                            <marker id="arrow" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto">
+                                <path d="M0,0 L0,6 L9,3 z" fill="#2c3e50"/>
+                            </marker>
+                        </defs>
+                        
+                        <!-- Customer to Order (1:*) -->
+                        <line x1="270" y1="150" x2="350" y2="150" stroke="#2c3e50" stroke-width="2" marker-end="url(#arrow)"/>
+                        <text x="300" y="145" font-size="11" fill="#2c3e50" font-weight="bold">places</text>
+                        <text x="275" y="145" font-size="10" fill="#2c3e50">1</text>
+                        <text x="340" y="145" font-size="10" fill="#2c3e50">*</text>
+                        
+                        <!-- Order to Payment (1:1) -->
+                        <line x1="270" y1="290" x2="270" y2="450" stroke="#2c3e50" stroke-width="2" marker-end="url(#arrow)"/>
+                        <text x="280" y="370" font-size="11" fill="#2c3e50" font-weight="bold">has</text>
+                        <text x="275" y="300" font-size="10" fill="#2c3e50">1</text>
+                        <text x="275" y="445" font-size="10" fill="#2c3e50">1</text>
+                        
+                        <!-- Order to Delivery (1:1) -->
+                        <line x1="470" y1="330" x2="470" y2="400" stroke="#2c3e50" stroke-width="2" marker-end="url(#arrow)"/>
+                        <text x="480" y="365" font-size="11" fill="#2c3e50" font-weight="bold">scheduled</text>
+                        <text x="475" y="340" font-size="10" fill="#2c3e50">1</text>
+                        <text x="475" y="395" font-size="10" fill="#2c3e50">1</text>
+                        
+                        <!-- Order to OrderItem (1:*) -->
+                        <line x1="590" y1="200" x2="670" y2="450" stroke="#2c3e50" stroke-width="2" marker-end="url(#arrow)"/>
+                        <text x="620" y="320" font-size="11" fill="#2c3e50" font-weight="bold">contains</text>
+                        <text x="595" y="210" font-size="10" fill="#2c3e50">1</text>
+                        <text x="665" y="445" font-size="10" fill="#2c3e50">*</text>
+                        
+                        <!-- Product to OrderItem (1:*) -->
+                        <line x1="780" y1="310" x2="780" y2="370" stroke="#2c3e50" stroke-width="2" marker-end="url(#arrow)"/>
+                        <text x="790" y="340" font-size="11" fill="#2c3e50" font-weight="bold">ordered in</text>
+                        <text x="785" y="320" font-size="10" fill="#2c3e50">1</text>
+                        <text x="785" y="365" font-size="10" fill="#2c3e50">*</text>
+                        
+                        <!-- Product to Inventory (1:1) -->
+                        <line x1="890" y1="150" x2="950" y2="150" stroke="#2c3e50" stroke-width="2" marker-end="url(#arrow)"/>
+                        <text x="910" y="145" font-size="11" fill="#2c3e50" font-weight="bold">tracked by</text>
+                        <text x="895" y="145" font-size="10" fill="#2c3e50">1</text>
+                        <text x="945" y="145" font-size="10" fill="#2c3e50">1</text>
+                        
+                        <!-- Product to Category (M:1) -->
+                        <line x1="890" y1="200" x2="1060" y2="300" stroke="#2c3e50" stroke-width="2" marker-end="url(#arrow)"/>
+                        <text x="960" y="245" font-size="11" fill="#2c3e50" font-weight="bold">belongs to</text>
+                        <text x="895" y="210" font-size="10" fill="#2c3e50">*</text>
+                        <text x="1055" y="295" font-size="10" fill="#2c3e50">1</text>
+                        
+                        <!-- Product to Brand (M:1) -->
+                        <line x1="890" y1="250" x2="1060" y2="490" stroke="#2c3e50" stroke-width="2" marker-end="url(#arrow)"/>
+                        <text x="960" y="365" font-size="11" fill="#2c3e50" font-weight="bold">manufactured by</text>
+                        <text x="895" y="260" font-size="10" fill="#2c3e50">*</text>
+                        <text x="1055" y="485" font-size="10" fill="#2c3e50">1</text>
+                        
+                        <!-- Legend -->
+                        <rect x="50" y="650" width="300" height="220" fill="#ecf0f1" stroke="#2c3e50" stroke-width="2" rx="5"/>
+                        <text x="200" y="675" text-anchor="middle" font-size="14" font-weight="bold" fill="#2c3e50">Class Diagram Legend</text>
+                        
+                        <text x="60" y="700" font-size="11" fill="#2c3e50" font-weight="bold">Visibility:</text>
+                        <text x="60" y="715" font-size="10" fill="#2c3e50">- private (only within class)</text>
+                        <text x="60" y="730" font-size="10" fill="#2c3e50">+ public (accessible everywhere)</text>
+                        
+                        <text x="60" y="755" font-size="11" fill="#2c3e50" font-weight="bold">Relationships:</text>
+                        <text x="60" y="770" font-size="10" fill="#2c3e50">1 = one instance</text>
+                        <text x="60" y="785" font-size="10" fill="#2c3e50">* = zero or more instances</text>
+                        <text x="60" y="800" font-size="10" fill="#2c3e50">1..* = one or more instances</text>
+                        
+                        <text x="60" y="825" font-size="11" fill="#2c3e50" font-weight="bold">Color Coding:</text>
+                        <rect x="60" y="830" width="15" height="10" fill="#e3f2fd"/>
+                        <text x="80" y="838" font-size="10" fill="#2c3e50">Customer/User</text>
+                        <rect x="180" y="830" width="15" height="10" fill="#fff3e0"/>
+                        <text x="200" y="838" font-size="10" fill="#2c3e50">Order</text>
+                        
+                        <rect x="60" y="845" width="15" height="10" fill="#e8f5e9"/>
+                        <text x="80" y="853" font-size="10" fill="#2c3e50">Product</text>
+                        <rect x="180" y="845" width="15" height="10" fill="#f3e5f5"/>
+                        <text x="200" y="853" font-size="10" fill="#2c3e50">Payment</text>
+                    </svg>
+                </div>
+        
+            </div>
+            
+            <div class="highlight-box">
+                <h4>Class Diagram Key Features:</h4>
+                <p><strong>Core Classes:</strong> Customer, Product, Order, OrderItem (association class), PaymentService, InventoryManager</p>
+                <p><strong>Key Relationships:</strong> Customer places Orders (1:*), Orders contain Products via OrderItems (M:N), Products managed by InventoryManager (1:1)</p>
+                <p><strong>Payment Verification:</strong> External PaymentService handles payment verification rather than direct processing</p>
+            </div>
+        </div>
+
+        <!-- Slide 10: Activity Diagram -->
+        <div class="slide">
+            <h2>10. Activity Diagram - Order Processing</h2>
+            
+            <div class="diagram-container">
+                <svg width="900" height="700" viewBox="0 0 900 700" class="uml-diagram">
+                    <!-- Swimlanes -->
+                    <text x="80" y="30" text-anchor="middle" font-size="14" font-weight="bold" fill="#2c3e50">Customer</text>
+                    <text x="300" y="30" text-anchor="middle" font-size="14" font-weight="bold" fill="#2c3e50">System</text>
+                    <text x="500" y="30" text-anchor="middle" font-size="14" font-weight="bold" fill="#2c3e50">Payment Service</text>
+                    <text x="700" y="30" text-anchor="middle" font-size="14" font-weight="bold" fill="#2c3e50">Admin</text>
+                    
+                    <!-- Vertical swimlane dividers -->
+                    <line x1="160" y1="40" x2="160" y2="680" stroke="#ddd" stroke-width="1" stroke-dasharray="5,5"/>
+                    <line x1="400" y1="40" x2="400" y2="680" stroke="#ddd" stroke-width="1" stroke-dasharray="5,5"/>
+                    <line x1="600" y1="40" x2="600" y2="680" stroke="#ddd" stroke-width="1" stroke-dasharray="5,5"/>
+                    
+                    <!-- Start node -->
+                    <circle cx="80" cy="70" r="15" fill="#2c3e50"/>
+                    
+                    <!-- Customer activities -->
+                    <rect x="30" y="100" width="100" height="40" fill="#3498db" stroke="#2c3e50" stroke-width="1" rx="20"/>
+                    <text x="80" y="125" text-anchor="middle" font-size="11" fill="white">Browse Products</text>
+                    
+                    <rect x="30" y="170" width="100" height="40" fill="#3498db" stroke="#2c3e50" stroke-width="1" rx="20"/>
+                    <text x="80" y="195" text-anchor="middle" font-size="11" fill="white">Add to Cart</text>
+                    
+                    <rect x="30" y="240" width="100" height="40" fill="#3498db" stroke="#2c3e50" stroke-width="1" rx="20"/>
+                    <text x="80" y="265" text-anchor="middle" font-size="11" fill="white">Checkout</text>
+                    
+                    <!-- System activities -->
+                    <rect x="200" y="300" width="100" height="40" fill="#e74c3c" stroke="#2c3e50" stroke-width="1" rx="20"/>
+                    <text x="250" y="325" text-anchor="middle" font-size="11" fill="white">Validate Order</text>
+                    
+                    <rect x="200" y="370" width="100" height="40" fill="#e74c3c" stroke="#2c3e50" stroke-width="1" rx="20"/>
+                    <text x="250" y="395" text-anchor="middle" font-size="11" fill="white">Check Inventory</text>
+                    
+                    <!-- Decision diamond -->
+                    <polygon points="250,440 280,460 250,480 220,460" fill="#f39c12" stroke="#2c3e50" stroke-width="1"/>
+                    <text x="250" y="465" text-anchor="middle" font-size="10" fill="white">Stock?</text>
+                    
+                    <rect x="200" y="510" width="100" height="40" fill="#e74c3c" stroke="#2c3e50" stroke-width="1" rx="20"/>
+                    <text x="250" y="535" text-anchor="middle" font-size="11" fill="white">Create Order</text>
+                    
+                    <!-- Payment Service activities -->
+                    <rect x="420" y="300" width="120" height="40" fill="#9b59b6" stroke="#2c3e50" stroke-width="1" rx="20"/>
+                    <text x="480" y="325" text-anchor="middle" font-size="11" fill="white">Process Payment</text>
+                    
+                    <polygon points="480,370 510,390 480,410 450,390" fill="#f39c12" stroke="#2c3e50" stroke-width="1"/>
+                    <text x="480" y="395" text-anchor="middle" font-size="10" fill="white">Valid?</text>
+                    
+                    <rect x="420" y="440" width="120" height="40" fill="#9b59b6" stroke="#2c3e50" stroke-width="1" rx="20"/>
+                    <text x="480" y="465" text-anchor="middle" font-size="11" fill="white">Send Confirmation</text>
+                    
+                    <!-- Admin activities -->
+                    <rect x="620" y="510" width="100" height="40" fill="#27ae60" stroke="#2c3e50" stroke-width="1" rx="20"/>
+                    <text x="670" y="535" text-anchor="middle" font-size="11" fill="white">Process Order</text>
+                    
+                    <rect x="620" y="580" width="100" height="40" fill="#27ae60" stroke="#2c3e50" stroke-width="1" rx="20"/>
+                    <text x="670" y="605" text-anchor="middle" font-size="11" fill="white">Arrange Delivery</text>
+                    
+                    <!-- End node -->
+                    <circle cx="670" cy="660" r="15" fill="none" stroke="#2c3e50" stroke-width="3"/>
+                    <circle cx="670" cy="660" r="8" fill="#2c3e50"/>
+                    
+                    <!-- Flow arrows -->
+                    <line x1="80" y1="85" x2="80" y2="100" stroke="#2c3e50" stroke-width="2" marker-end="url(#arrowhead)"/>
+                    <line x1="80" y1="140" x2="80" y2="170" stroke="#2c3e50" stroke-width="2" marker-end="url(#arrowhead)"/>
+                    <line x1="80" y1="210" x2="80" y2="240" stroke="#2c3e50" stroke-width="2" marker-end="url(#arrowhead)"/>
+                    <line x1="130" y1="260" x2="200" y2="320" stroke="#2c3e50" stroke-width="2" marker-end="url(#arrowhead)"/>
+                    <line x1="250" y1="340" x2="250" y2="370" stroke="#2c3e50" stroke-width="2" marker-end="url(#arrowhead)"/>
+                    <line x1="250" y1="410" x2="250" y2="440" stroke="#2c3e50" stroke-width="2" marker-end="url(#arrowhead)"/>
+                    <line x1="280" y1="460" x2="420" y2="320" stroke="#2c3e50" stroke-width="2" marker-end="url(#arrowhead)"/>
+                    <text x="340" y="380" font-size="10" fill="#2c3e50">Available</text>
+                    <line x1="220" y1="460" x2="80" y2="180" stroke="#e74c3c" stroke-width="2" stroke-dasharray="5,5" marker-end="url(#arrowhead)"/>
+                    <text x="120" y="320" font-size="10" fill="#e74c3c">Out of Stock</text>
+                    <line x1="250" y1="480" x2="250" y2="510" stroke="#2c3e50" stroke-width="2" marker-end="url(#arrowhead)"/>
+                    <line x1="480" y1="340" x2="480" y2="370" stroke="#2c3e50" stroke-width="2" marker-end="url(#arrowhead)"/>
+                    <line x1="480" y1="410" x2="480" y2="440" stroke="#2c3e50" stroke-width="2" marker-end="url(#arrowhead)"/>
+                    <text x="490" y="425" font-size="10" fill="#2c3e50">Success</text>
+                    <line x1="450" y1="390" x2="130" y2="260" stroke="#e74c3c" stroke-width="2" stroke-dasharray="5,5" marker-end="url(#arrowhead)"/>
+                    <text x="280" y="320" font-size="10" fill="#e74c3c">Failed</text>
+                    <line x1="540" y1="460" x2="620" y2="530" stroke="#2c3e50" stroke-width="2" marker-end="url(#arrowhead)"/>
+                    <line x1="670" y1="550" x2="670" y2="580" stroke="#2c3e50" stroke-width="2" marker-end="url(#arrowhead)"/>
+                    <line x1="670" y1="620" x2="670" y2="645" stroke="#2c3e50" stroke-width="2" marker-end="url(#arrowhead)"/>
+                </svg>
+            </div>
+            
+            <div class="highlight-box">
+                <h4>Order Processing Flow:</h4>
+                <p><strong>Customer Actions:</strong> Browse → Add to Cart → Checkout</p>
+                <p><strong>System Processing:</strong> Validate order → Check inventory → Create order (if stock available)</p>
+                <p><strong>Payment Verification:</strong> External payment service validates transaction</p>
+                <p><strong>Order Fulfillment:</strong> Admin processes order and arranges delivery</p>
+            </div>
+        </div>
+
+        <!-- Slide 11: Sequence Diagram -->
+        <div class="slide">
+            <h2>11. Sequence Diagram - Place Order</h2>
+            
+            <div class="diagram-container">
+                <svg width="1000" height="500" viewBox="0 0 1000 500" class="uml-diagram">
+                    <!-- Actors/Objects -->
+                    <rect x="50" y="30" width="80" height="40" fill="#3498db" stroke="#2c3e50" stroke-width="2"/>
+                    <text x="90" y="55" text-anchor="middle" font-size="12" fill="white" font-weight="bold">Customer</text>
+                    
+                    <rect x="200" y="30" width="80" height="40" fill="#e74c3c" stroke="#2c3e50" stroke-width="2"/>
+                    <text x="240" y="55" text-anchor="middle" font-size="12" fill="white" font-weight="bold">Web App</text>
+                    
+                    <rect x="350" y="30" width="100" height="40" fill="#27ae60" stroke="#2c3e50" stroke-width="2"/>
+                    <text x="400" y="55" text-anchor="middle" font-size="12" fill="white" font-weight="bold">Order Service</text>
+                    
+                    <rect x="520" y="30" width="100" height="40" fill="#9b59b6" stroke="#2c3e50" stroke-width="2"/>
+                    <text x="570" y="55" text-anchor="middle" font-size="12" fill="white" font-weight="bold">Payment Service</text>
+                    
+                    <rect x="690" y="30" width="80" height="40" fill="#f39c12" stroke="#2c3e50" stroke-width="2"/>
+                    <text x="730" y="55" text-anchor="middle" font-size="12" fill="white" font-weight="bold">Database</text>
+                    
+                    <rect x="840" y="30" width="100" height="40" fill="#34495e" stroke="#2c3e50" stroke-width="2"/>
+                    <text x="890" y="55" text-anchor="middle" font-size="12" fill="white" font-weight="bold">WhatsApp API</text>
+                    
+                    <!-- Lifelines -->
+                    <line x1="90" y1="70" x2="90" y2="480" stroke="#2c3e50" stroke-width="2" stroke-dasharray="5,5"/>
+                    <line x1="240" y1="70" x2="240" y2="480" stroke="#2c3e50" stroke-width="2" stroke-dasharray="5,5"/>
+                    <line x1="400" y1="70" x2="400" y2="480" stroke="#2c3e50" stroke-width="2" stroke-dasharray="5,5"/>
+                    <line x1="570" y1="70" x2="570" y2="480" stroke="#2c3e50" stroke-width="2" stroke-dasharray="5,5"/>
+                    <line x1="730" y1="70" x2="730" y2="480" stroke="#2c3e50" stroke-width="2" stroke-dasharray="5,5"/>
+                    <line x1="890" y1="70" x2="890" y2="480" stroke="#2c3e50" stroke-width="2" stroke-dasharray="5,5"/>
+                    
+                    <!-- Messages -->
+                    <!-- 1. Submit Order -->
+                    <line x1="90" y1="100" x2="240" y2="100" stroke="#2c3e50" stroke-width="2" marker-end="url(#arrowhead)"/>
+                    <text x="165" y="95" text-anchor="middle" font-size="11" fill="#2c3e50">1: submitOrder()</text>
+                    
+                    <!-- 2. Validate Order -->
+                    <line x1="240" y1="120" x2="400" y2="120" stroke="#2c3e50" stroke-width="2" marker-end="url(#arrowhead)"/>
+                    <text x="320" y="115" text-anchor="middle" font-size="11" fill="#2c3e50">2: validateOrder()</text>
+                    
+                    <!-- 3. Check Inventory -->
+                    <line x1="400" y1="140" x2="730" y2="140" stroke="#2c3e50" stroke-width="2" marker-end="url(#arrowhead)"/>
+                    <text x="565" y="135" text-anchor="middle" font-size="11" fill="#2c3e50">3: checkInventory()</text>
+                    
+                    <!-- 4. Inventory Status -->
+                    <line x1="730" y1="160" x2="400" y2="160" stroke="#2c3e50" stroke-width="2" stroke-dasharray="3,3" marker-end="url(#arrowhead)"/>
+                    <text x="565" y="155" text-anchor="middle" font-size="11" fill="#2c3e50">4: inventoryStatus</text>
+                    
+                    <!-- 5. Create Order -->
+                    <line x1="400" y1="180" x2="730" y2="180" stroke="#2c3e50" stroke-width="2" marker-end="url(#arrowhead)"/>
+                    <text x="565" y="175" text-anchor="middle" font-size="11" fill="#2c3e50">5: createOrder()</text>
+                    
+                    <!-- 6. Order ID -->
+                    <line x1="730" y1="200" x2="400" y2="200" stroke="#2c3e50" stroke-width="2" stroke-dasharray="3,3" marker-end="url(#arrowhead)"/>
+                    <text x="565" y="195" text-anchor="middle" font-size="11" fill="#2c3e50">6: orderId</text>
+                    
+                    <!-- 7. Process Payment -->
+                    <line x1="400" y1="220" x2="570" y2="220" stroke="#2c3e50" stroke-width="2" marker-end="url(#arrowhead)"/>
+                    <text x="485" y="215" text-anchor="middle" font-size="11" fill="#2c3e50">7: verifyPayment()</text>
+                    
+                    <!-- 8. Payment Result -->
+                    <line x1="570" y1="240" x2="400" y2="240" stroke="#2c3e50" stroke-width="2" stroke-dasharray="3,3" marker-end="url(#arrowhead)"/>
+                    <text x="485" y="235" text-anchor="middle" font-size="11" fill="#2c3e50">8: paymentResult</text>
+                    
+                    <!-- 9. Update Order Status -->
+                    <line x1="400" y1="260" x2="730" y2="260" stroke="#2c3e50" stroke-width="2" marker-end="url(#arrowhead)"/>
+                    <text x="565" y="255" text-anchor="middle" font-size="11" fill="#2c3e50">9: updateOrderStatus()</text>
+                    
+                    <!-- 10. Send WhatsApp Notification -->
+                    <line x1="400" y1="280" x2="890" y2="280" stroke="#2c3e50" stroke-width="2" marker-end="url(#arrowhead)"/>
+                    <text x="645" y="275" text-anchor="middle" font-size="11" fill="#2c3e50">10: sendNotification()</text>
+                    
+                    <!-- 11. Notification Sent -->
+                    <line x1="890" y1="300" x2="400" y2="300" stroke="#2c3e50" stroke-width="2" stroke-dasharray="3,3" marker-end="url(#arrowhead)"/>
+                    <text x="645" y="295" text-anchor="middle" font-size="11" fill="#2c3e50">11: notificationSent</text>
+                    
+                    <!-- 12. Order Confirmation -->
+                    <line x1="400" y1="320" x2="240" y2="320" stroke="#2c3e50" stroke-width="2" stroke-dasharray="3,3" marker-end="url(#arrowhead)"/>
+                    <text x="320" y="315" text-anchor="middle" font-size="11" fill="#2c3e50">12: orderConfirmation</text>
+                    
+                    <!-- 13. Display Confirmation -->
+                    <line x1="240" y1="340" x2="90" y2="340" stroke="#2c3e50" stroke-width="2" stroke-dasharray="3,3" marker-end="url(#arrowhead)"/>
+                    <text x="165" y="335" text-anchor="middle" font-size="11" fill="#2c3e50">13: confirmationPage</text>
+                    
+                    <!-- Activation boxes -->
+                    <rect x="235" y="100" width="10" height="260" fill="#ecf0f1" stroke="#2c3e50" stroke-width="1"/>
+                    <rect x="395" y="120" width="10" height="220" fill="#ecf0f1" stroke="#2c3e50" stroke-width="1"/>
+                    <rect x="565" y="220" width="10" height="40" fill="#ecf0f1" stroke="#2c3e50" stroke-width="1"/>
+                    <rect x="725" y="140" width="10" height="140" fill="#ecf0f1" stroke="#2c3e50" stroke-width="1"/>
+                    <rect x="885" y="280" width="10" height="40" fill="#ecf0f1" stroke="#2c3e50" stroke-width="1"/>
+                </svg>
+            </div>
+            
+            <div class="highlight-box">
+                <h4>Sequence Flow Summary:</h4>
+                <p><strong>Order Submission:</strong> Customer submits order → System validates → Inventory checked</p>
+                <p><strong>Order Creation:</strong> Order created in database → Payment processed externally</p>
+                <p><strong>Confirmation:</strong> Order status updated → WhatsApp notification sent → Customer receives confirmation</p>
+            </div>
+        </div>
+
+        <!-- Slide 12: Package Diagram -->
+        <div class="slide">
+            <h2>12. Package Diagram - System Architecture</h2>
+            
+            <div class="diagram-container">
+                <svg width="1000" height="500" viewBox="0 0 1000 500" class="uml-diagram">
+                    <!-- Presentation Layer Package -->
+                    <rect x="50" y="50" width="900" height="100" fill="#e8f6ff" stroke="#2c3e50" stroke-width="2"/>
+                    <rect x="50" y="30" width="120" height="20" fill="#3498db" stroke="#2c3e50" stroke-width="2"/>
+                    <text x="110" y="45" text-anchor="middle" font-size="12" fill="white" font-weight="bold">Presentation Layer</text>
+                    
+                    <rect x="100" y="70" width="100" height="60" fill="#ecf0f1" stroke="#2c3e50" stroke-width="1"/>
+                    <text x="150" y="95" text-anchor="middle" font-size="11" fill="#2c3e50">Web Interface</text>
+                    <text x="150" y="110" text-anchor="middle" font-size="10" fill="#2c3e50">HTML/CSS/JS</text>
+                    <text x="150" y="125" text-anchor="middle" font-size="10" fill="#2c3e50">Responsive Design</text>
+                    
+                    <rect x="250" y="70" width="100" height="60" fill="#ecf0f1" stroke="#2c3e50" stroke-width="1"/>
+                    <text x="300" y="95" text-anchor="middle" font-size="11" fill="#2c3e50">Mobile App</text>
+                    <text x="300" y="110" text-anchor="middle" font-size="10" fill="#2c3e50">Progressive Web</text>
+                    <text x="300" y="125" text-anchor="middle" font-size="10" fill="#2c3e50">Application</text>
+                    
+                    <rect x="400" y="70" width="100" height="60" fill="#ecf0f1" stroke="#2c3e50" stroke-width="1"/>
+                    <text x="450" y="95" text-anchor="middle" font-size="11" fill="#2c3e50">Admin Portal</text>
+                    <text x="450" y="110" text-anchor="middle" font-size="10" fill="#2c3e50">Management</text>
+                    <text x="450" y="125" text-anchor="middle" font-size="10" fill="#2c3e50">Interface</text>
+                    
+                    <rect x="550" y="70" width="100" height="60" fill="#ecf0f1" stroke="#2c3e50" stroke-width="1"/>
+                    <text x="600" y="95" text-anchor="middle" font-size="11" fill="#2c3e50">API Gateway</text>
+                    <text x="600" y="110" text-anchor="middle" font-size="10" fill="#2c3e50">REST APIs</text>
+                    <text x="600" y="125" text-anchor="middle" font-size="10" fill="#2c3e50">Authentication</text>
+                    
+                    <!-- Business Logic Layer Package -->
+                    <rect x="50" y="200" width="900" height="120" fill="#fff2e8" stroke="#2c3e50" stroke-width="2"/>
+                    <rect x="50" y="180" width="120" height="20" fill="#e67e22" stroke="#2c3e50" stroke-width="2"/>
+                    <text x="110" y="195" text-anchor="middle" font-size="12" fill="white" font-weight="bold">Business Logic Layer</text>
+                    
+                    <rect x="100" y="220" width="100" height="80" fill="#ecf0f1" stroke="#2c3e50" stroke-width="1"/>
+                    <text x="150" y="240" text-anchor="middle" font-size="11" fill="#2c3e50">User Service</text>
+                    <text x="150" y="255" text-anchor="middle" font-size="10" fill="#2c3e50">Registration</text>
+                    <text x="150" y="270" text-anchor="middle" font-size="10" fill="#2c3e50">Authentication</text>
+                    <text x="150" y="285" text-anchor="middle" font-size="10" fill="#2c3e50">Profile Management</text>
+                    
+                    <rect x="250" y="220" width="100" height="80" fill="#ecf0f1" stroke="#2c3e50" stroke-width="1"/>
+                    <text x="300" y="240" text-anchor="middle" font-size="11" fill="#2c3e50">Product Service</text>
+                    <text x="300" y="255" text-anchor="middle" font-size="10" fill="#2c3e50">Catalogue</text>
+                    <text x="300" y="270" text-anchor="middle" font-size="10" fill="#2c3e50">Search & Filter</text>
+                    <text x="300" y="285" text-anchor="middle" font-size="10" fill="#2c3e50">Inventory</text>
+                    
+                    <rect x="400" y="220" width="100" height="80" fill="#ecf0f1" stroke="#2c3e50" stroke-width="1"/>
+                    <text x="450" y="240" text-anchor="middle" font-size="11" fill="#2c3e50">Order Service</text>
+                    <text x="450" y="255" text-anchor="middle" font-size="10" fill="#2c3e50">Cart Management</text>
+                    <text x="450" y="270" text-anchor="middle" font-size="10" fill="#2c3e50">Order Processing</text>
+                    <text x="450" y="285" text-anchor="middle" font-size="10" fill="#2c3e50">Status Tracking</text>
+                    
+                    <rect x="550" y="220" width="100" height="80" fill="#ecf0f1" stroke="#2c3e50" stroke-width="1"/>
+                    <text x="600" y="240" text-anchor="middle" font-size="11" fill="#2c3e50">Payment Service</text>
+                    <text x="600" y="255" text-anchor="middle" font-size="10" fill="#2c3e50">External Gateway</text>
+                    <text x="600" y="270" text-anchor="middle" font-size="10" fill="#2c3e50">Verification</text>
+                    <text x="600" y="285" text-anchor="middle" font-size="10" fill="#2c3e50">Confirmation</text>
+                    
+                    <rect x="700" y="220" width="100" height="80" fill="#ecf0f1" stroke="#2c3e50" stroke-width="1"/>
+                    <text x="750" y="240" text-anchor="middle" font-size="11" fill="#2c3e50">Notification Service</text>
+                    <text x="750" y="255" text-anchor="middle" font-size="10" fill="#2c3e50">WhatsApp API</text>
+                    <text x="750" y="270" text-anchor="middle" font-size="10" fill="#2c3e50">Email/SMS</text>
+                    <text x="750" y="285" text-anchor="middle" font-size="10" fill="#2c3e50">Templates</text>
+                    
+                    <!-- Data Access Layer Package -->
+                    <rect x="50" y="370" width="900" height="100" fill="#f8f9fa" stroke="#2c3e50" stroke-width="2"/>
+                    <rect x="50" y="350" width="120" height="20" fill="#6c757d" stroke="#2c3e50" stroke-width="2"/>
+                    <text x="110" y="365" text-anchor="middle" font-size="12" fill="white" font-weight="bold">Data Access Layer</text>
+                    
+                    <rect x="100" y="390" width="120" height="60" fill="#ecf0f1" stroke="#2c3e50" stroke-width="1"/>
+                    <text x="160" y="415" text-anchor="middle" font-size="11" fill="#2c3e50">Database Access</text>
+                    <text x="160" y="430" text-anchor="middle" font-size="10" fill="#2c3e50">MySQL</text>
+                    <text x="160" y="445" text-anchor="middle" font-size="10" fill="#2c3e50">ORM Layer</text>
+                    
+                    <rect x="270" y="390" width="120" height="60" fill="#ecf0f1" stroke="#2c3e50" stroke-width="1"/>
+                    <text x="330" y="415" text-anchor="middle" font-size="11" fill="#2c3e50">File Storage</text>
+                    <text x="330" y="430" text-anchor="middle" font-size="10" fill="#2c3e50">Product Images</text>
+                    <text x="330" y="445" text-anchor="middle" font-size="10" fill="#2c3e50">Documents</text>
+                    
+                    <rect x="440" y="390" width="120" height="60" fill="#ecf0f1" stroke="#2c3e50" stroke-width="1"/>
+                    <text x="500" y="415" text-anchor="middle" font-size="11" fill="#2c3e50">Cache Layer</text>
+                    <text x="500" y="430" text-anchor="middle" font-size="10" fill="#2c3e50">Redis/Memcached</text>
+                    <text x="500" y="445" text-anchor="middle" font-size="10" fill="#2c3e50">Session Storage</text>
+                    
+                    <rect x="610" y="390" width="120" height="60" fill="#ecf0f1" stroke="#2c3e50" stroke-width="1"/>
+                    <text x="670" y="415" text-anchor="middle" font-size="11" fill="#2c3e50">External APIs</text>
+                    <text x="670" y="430" text-anchor="middle" font-size="10" fill="#2c3e50">Payment Gateways</text>
+                    <text x="670" y="445" text-anchor="middle" font-size="10" fill="#2c3e50">WhatsApp Business</text>
+                    
+                    <rect x="780" y="390" width="120" height="60" fill="#ecf0f1" stroke="#2c3e50" stroke-width="1"/>
+                    <text x="840" y="415" text-anchor="middle" font-size="11" fill="#2c3e50">Backup System</text>
+                    <text x="840" y="430" text-anchor="middle" font-size="10" fill="#2c3e50">Daily Backups</text>
+                    <text x="840" y="445" text-anchor="middle" font-size="10" fill="#2c3e50">Disaster Recovery</text>
+                    
+                    <!-- Dependencies (arrows) -->
+                    <line x1="150" y1="150" x2="150" y2="220" stroke="#2c3e50" stroke-width="2" marker-end="url(#arrowhead)"/>
+                    <line x1="300" y1="150" x2="300" y2="220" stroke="#2c3e50" stroke-width="2" marker-end="url(#arrowhead)"/>
+                    <line x1="450" y1="150" x2="450" y2="220" stroke="#2c3e50" stroke-width="2" marker-end="url(#arrowhead)"/>
+                    <line x1="600" y1="150" x2="600" y2="220" stroke="#2c3e50" stroke-width="2" marker-end="url(#arrowhead)"/>
+                    
+                    <line x1="160" y1="300" x2="160" y2="390" stroke="#2c3e50" stroke-width="2" marker-end="url(#arrowhead)"/>
+                    <line x1="300" y1="300" x2="330" y2="390" stroke="#2c3e50" stroke-width="2" marker-end="url(#arrowhead)"/>
+                    <line x1="450" y1="300" x2="500" y2="390" stroke="#2c3e50" stroke-width="2" marker-end="url(#arrowhead)"/>
+                    <line x1="600" y1="300" x2="670" y2="390" stroke="#2c3e50" stroke-width="2" marker-end="url(#arrowhead)"/>
+                </svg>
+            </div>
+            
+            <div class="highlight-box">
+                <h4>Package Architecture Benefits:</h4>
+                <p><strong>Separation of Concerns:</strong> Clear separation between presentation, business logic, and data access layers</p>
+                <p><strong>Scalability:</strong> Each package can be scaled independently based on demand</p>
+                <p><strong>Maintainability:</strong> Changes in one layer don't directly affect others</p>
+                <p><strong>External Integration:</strong> Clean interfaces for payment gateways and WhatsApp API</p>
+            </div>
+        </div>
+
+        <!-- Slide 13: How Design Meets Requirements -->
+        <div class="slide">
+            <h2>13. How Our Design Meets Business Requirements</h2>
+            
+            <h3>Business Requirements Alignment</h3>
+            
+            <table style="font-size: 0.95rem;">
+                <tr>
+                    <th style="width: 30%;">Business Requirement</th>
+                    <th style="width: 35%;">Design Solution</th>
+                    <th style="width: 35%;">Implementation Benefits</th>
+                </tr>
+                <tr>
+                    <td><strong>Authentic Designer Perfumes</strong></td>
+                    <td>Product verification system with supplier authentication</td>
+                    <td>Builds customer trust and brand credibility</td>
+                </tr>
+                <tr>
+                    <td><strong>Mobile-First Experience</strong></td>
+                    <td>Responsive web design + Progressive Web App</td>
+                    <td>76% of target users access via mobile devices</td>
+                </tr>
+                <tr>
+                    <td><strong>Local Payment Methods</strong></td>
+                    <td>External payment verification for EcoCash/OneMoney</td>
+                    <td>68% customer preference for mobile money</td>
+                </tr>
+                <tr>
+                    <td><strong>WhatsApp Customer Support</strong></td>
+                    <td>Integrated WhatsApp Business API</td>
+                    <td>92% customer preference for WhatsApp communication</td>
+                </tr>
+                <tr>
+                    <td><strong>Fast Performance</strong></td>
+                    <td>CDN + caching layer + optimised database queries</td>
+                    <td>≤5 second page load times on 3G connections</td>
+                </tr>
+                <tr>
+                    <td><strong>Inventory Management</strong></td>
+                    <td>Real-time inventory tracking with reorder alerts</td>
+                    <td>Prevents overselling and stockouts</td>
+                </tr>
+                <tr>
+                    <td><strong>Order Tracking</strong></td>
+                    <td>Status updates with WhatsApp notifications</td>
+                    <td>Enhanced customer experience and satisfaction</td>
+                </tr>
+            </table>
+            
+            <h3>Technical Requirements Satisfaction</h3>
+            
+            <div class="requirements-grid">
+                <div class="requirements-column">
+                    <h4>Performance & Scalability</h4>
+                    <ul>
+                        <li><strong>99% Uptime:</strong> Cloud hosting with load balancing</li>
+                        <li><strong>100 Concurrent Users:</strong> Horizontal scaling architecture</li>
+                        <li><strong>Fast Search:</strong> Database indexing and caching</li>
+                        <li><strong>CDN Integration:</strong> Global content delivery for images</li>
+                    </ul>
+                </div>
+                
+                <div class="requirements-column">
+                    <h4>Security & Compliance</h4>
+                    <ul>
+                        <li><strong>Data Encryption:</strong> SSL/TLS for all communications</li>
+                        <li><strong>Secure Authentication:</strong> Password hashing and session management</li>
+                        <li><strong>Payment Security:</strong> External gateway compliance</li>
+                        <li><strong>Regular Backups:</strong> Daily automated database backups</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="highlight-box">
+                <h4>Key Success Metrics:</h4>
+                <p><strong>Customer Satisfaction:</strong> Mobile-optimised experience with local payment options and WhatsApp support</p>
+                <p><strong>Operational Efficiency:</strong> Automated inventory management and order processing workflows</p>
+                <p><strong>Business Growth:</strong> Scalable architecture supporting expansion from 150 to 500+ products</p>
+                <p><strong>Financial Performance:</strong> Cost-effective solution with 49.7% Year 1 ROI and 1.6-year payback period</p>
+            </div>
+        </div>
+
+        <!-- Slide 14: Risk Management & Mitigation -->
+        <div class="slide">
+            <h2>14. Risk Management & Mitigation Strategies</h2>
+            
+            <h3>Identified Risks & Solutions</h3>
+            
+            <table>
+                <tr>
+                    <th>Risk Category</th>
+                    <th>Risk</th>
+                    <th>Probability</th>
+                    <th>Impact</th>
+                    <th>Mitigation Strategy</th>
+                </tr>
+                <tr>
+                    <td><strong>Technical</strong></td>
+                    <td>Payment gateway failures</td>
+                    <td>Medium</td>
+                    <td>High</td>
+                    <td>Multiple payment options + manual verification backup</td>
+                </tr>
+                <tr>
+                    <td><strong>Operational</strong></td>
+                    <td>Delivery challenges outside Harare</td>
+                    <td>High</td>
+                    <td>Medium</td>
+                    <td>Partnership with established courier services</td>
+                </tr>
+                <tr>
+                    <td><strong>Market</strong></td>
+                    <td>Low online shopping adoption</td>
+                    <td>Medium</td>
+                    <td>High</td>
+                    <td>WhatsApp integration + cash-on-delivery options</td>
+                </tr>
+                <tr>
+                    <td><strong>Financial</strong></td>
+                    <td>Currency fluctuation</td>
+                    <td>High</td>
+                    <td>High</td>
+                    <td>USD pricing + local supplier partnerships</td>
+                </tr>
+                <tr>
+                    <td><strong>Supply Chain</strong></td>
+                    <td>Import duty changes</td>
+                    <td>Medium</td>
+                    <td>Medium</td>
+                    <td>Diversified supplier base + local alternatives</td>
+                </tr>
+            </table>
+            
+            <h3>System Reliability Measures</h3>
+            
+            <div class="requirements-grid">
+                <div class="requirements-column">
+                    <h4>Data Protection</h4>
+                    <ul>
+                        <li><strong>Daily Backups:</strong> Automated with 30-day retention</li>
+                        <li><strong>Disaster Recovery:</strong> 2-hour maximum recovery time</li>
+                        <li><strong>Data Encryption:</strong> At rest and in transit</li>
+                        <li><strong>Access Controls:</strong> Role-based permissions</li>
+                    </ul>
+                </div>
+                
+                <div class="requirements-column">
+                    <h4>Performance Monitoring</h4>
+                    <ul>
+                        <li><strong>Uptime Monitoring:</strong> 24/7 system health checks</li>
+                        <li><strong>Performance Metrics:</strong> Page load time tracking</li>
+                        <li><strong>Error Logging:</strong> Comprehensive error tracking</li>
+                        <li><strong>Capacity Planning:</strong> Proactive scaling based on usage</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="highlight-box">
+                <h4>Business Continuity Plan:</h4>
+                <p><strong>Technical Failures:</strong> Fallback systems and manual processes for critical operations</p>
+                <p><strong>Market Changes:</strong> Flexible architecture allows rapid feature additions and business model adjustments</p>
+                <p><strong>Growth Management:</strong> Cloud-based infrastructure scales automatically with demand</p>
+            </div>
+        </div>
+
+        <!-- Slide 15: Implementation Roadmap -->
+        <div class="slide">
+            <h2>15. Implementation Roadmap</h2>
+            
+            <h3>Phase-Based Implementation Approach</h3>
+            
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-number">Phase 1</div>
+                    <div class="stat-label">Foundation (Weeks 1-8)</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">Phase 2</div>
+                    <div class="stat-label">Development (Weeks 9-16)</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">Phase 3</div>
+                    <div class="stat-label">Testing (Weeks 17-19)</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">Phase 4</div>
+                    <div class="stat-label">Launch (Week 20)</div>
+                </div>
+            </div>
+            
+            <h3>Detailed Timeline</h3>
+            
+            <table>
+                <tr>
+                    <th>Phase</th>
+                    <th>Duration</th>
+                    <th>Key Activities</th>
+                    <th>Deliverables</th>
+                </tr>
+                <tr>
+                    <td><strong>Phase 1: Foundation</strong></td>
+                    <td>8 weeks</td>
+                    <td>Infrastructure setup, basic platform configuration, database design</td>
+                    <td>Hosting environment, database schema, basic admin panel</td>
+                </tr>
+                <tr>
+                    <td><strong>Phase 2: Development</strong></td>
+                    <td>8 weeks</td>
+                    <td>Frontend development, core features, payment integration, WhatsApp setup</td>
+                    <td>Customer interface, ordering system, payment verification</td>
+                </tr>
+                <tr>
+                    <td><strong>Phase 3: Testing</strong></td>
+                    <td>3 weeks</td>
+                    <td>User acceptance testing, performance testing, security audits</td>
+                    <td>Test reports, bug fixes, performance optimisation</td>
+                </tr>
+                <tr>
+                    <td><strong>Phase 4: Launch</strong></td>
+                    <td>1 week</td>
+                    <td>Final deployment, staff training, marketing campaign launch</td>
+                    <td>Live system, trained staff, active customer base</td>
+                </tr>
+            </table>
+            
+            <h3>Success Metrics & KPIs</h3>
+            
+            <div class="requirements-grid">
+                <div class="requirements-column">
+                    <h4>Technical KPIs</h4>
+                    <ul>
+                        <li><strong>System Uptime:</strong> ≥99% availability</li>
+                        <li><strong>Page Load Speed:</strong> ≤5 seconds on 3G</li>
+                        <li><strong>Mobile Performance:</strong> ≥90% mobile user satisfaction</li>
+                        <li><strong>Payment Success Rate:</strong> ≥95% successful transactions</li>
+                    </ul>
+                </div>
+                
+                <div class="requirements-column">
+                    <h4>Business KPIs</h4>
+                    <ul>
+                        <li><strong>Customer Acquisition:</strong> 100+ registered users in month 1</li>
+                        <li><strong>Order Conversion:</strong> ≥15% cart-to-order conversion rate</li>
+                        <li><strong>Customer Satisfaction:</strong> ≥4.5/5 average rating</li>
+                        <li><strong>Revenue Target:</strong> $4,000+ monthly sales by month 3</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="highlight-box">
+                <h4>Post-Launch Support Plan:</h4>
+                <p><strong>Month 1-3:</strong> Daily monitoring, rapid bug fixes, customer feedback integration</p>
+                <p><strong>Month 4-6:</strong> Feature enhancements based on user data, expansion planning</p>
+                <p><strong>Month 7-12:</strong> Scaling operations, additional product categories, market expansion</p>
+            </div>
+        </div>
+
+        <!-- Slide 16: Conclusion & Recommendations -->
+        <div class="slide">
+            <h2>16. Conclusion & Recommendations</h2>
+            
+            <h3>Project Summary</h3>
+            
+            <div class="highlight-box">
+                <h4>LuxeScent Online: A Comprehensive E-commerce Solution</h4>
+                <p>Our systems analysis and design project has successfully created a robust, scalable e-commerce platform specifically tailored for the Zimbabwean luxury perfume market. The solution addresses key market gaps while leveraging local preferences and infrastructure capabilities.</p>
+            </div>
+            
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-number">$27,373</div>
+                    <div class="stat-label">3-Year NPV</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">49.7%</div>
+                    <div class="stat-label">Year 1 ROI</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">20 Weeks</div>
+                    <div class="stat-label">Implementation Timeline</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">✅ Feasible</div>
+                    <div class="stat-label">All Dimensions</div>
+                </div>
+            </div>
+            
+            <h3>Key Achievements</h3>
+            
+            <div class="requirements-grid">
+                <div class="requirements-column">
+                    <h4>Technical Excellence</h4>
+                    <ul>
+                        <li>Comprehensive UML modeling with 6 diagram types</li>
+                        <li>Scalable three-tier architecture design</li>
+                        <li>Mobile-first responsive design approach</li>
+                        <li>Integration with local payment systems</li>
+                        <li>WhatsApp Business API implementation</li>
+                    </ul>
+                </div>
+                
+                <div class="requirements-column">
+                    <h4>Business Value</h4>
+                    <ul>
+                        <li>Strong financial projections with quick payback</li>
+                        <li>Market-specific feature set addressing local needs</li>
+                        <li>Risk mitigation strategies for all identified threats</li>
+                        <li>Scalable business model supporting growth</li>
+                        <li>Comprehensive stakeholder requirements coverage</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <h3>Recommendations</h3>
+            
+            <div class="requirements-grid">
+                <div class="requirements-column">
+                    <h4>Immediate Actions</h4>
+                    <ul>
+                        <li><strong>Proceed with Implementation:</strong> All feasibility studies show positive results</li>
+                        <li><strong>Secure Funding:</strong> $15,800 initial investment required</li>
+                        <li><strong>Establish Partnerships:</strong> Courier services and payment providers</li>
+                        <li><strong>Begin Development:</strong> Start with Phase 1 infrastructure setup</li>
+                    </ul>
+                </div>
+                
+                <div class="requirements-column">
+                    <h4>Future Enhancements</h4>
+                    <ul>
+                        <li><strong>AI Integration:</strong> Personalised product recommendations</li>
+                        <li><strong>Subscription Model:</strong> Monthly perfume discovery boxes</li>
+                        <li><strong>Loyalty Program:</strong> Repeat customer incentives</li>
+                        <li><strong>Market Expansion:</strong> Regional coverage across Southern Africa</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="highlight-box">
+                <h4>Final Assessment: HIGHLY RECOMMENDED FOR IMPLEMENTATION</h4>
+                <p><strong>Rationale:</strong> Strong financial viability, comprehensive technical design, thorough risk management, and clear market demand validation make this project an excellent investment opportunity with significant potential for success and growth.</p>
+            </div>
+            
+            <div class="author-info">
+                <p><strong>Presented by:</strong> Leon Chachora (MIA238) and Blessing Gwenzi (MIA233)</p>
+                <p><strong>Course:</strong> INFO104 Systems Analysis and Design</p>
+                <p><strong>Institution:</strong> Midlands State University</p>
+                <p><strong>Date:</strong> September 2025</p>
+            </div>
+        </div>
+        
+    </div>
+    
+    <div class="navigation">
+        <div class="slide-counter">Academic Presentation - Systems Development Lifecycle</div>
+    </div>
+    
+</body>
+</html>
+                

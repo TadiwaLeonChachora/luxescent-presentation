@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Slide 06: System Architecture - LuxeScent Online</title>
+    <link rel="stylesheet" href="../assets/shared_styles.css">
+</head>
+<body>
+    <div class="presentation-container">
+        <!-- Slide 6: System Architecture -->
+        <div class="slide">
+            <h2>6. System Architecture</h2>
+
+            <h3>Logical System Architecture</h3>
+            <div class="diagram-container">
+                <svg width="1000" height="400" viewBox="0 0 1000 400" class="uml-diagram">
+                    <!-- Three-tier architecture -->
+
+                    <!-- Presentation Layer -->
+                    <rect x="50" y="50" width="900" height="80" fill="#ecf0f1" stroke="#2c3e50" stroke-width="2" rx="5"/>
+                    <text x="500" y="40" text-anchor="middle" font-size="16" font-weight="bold" fill="#2c3e50">Presentation Layer</text>
+
+                    <rect x="100" y="70" width="150" height="40" fill="#3498db" stroke="#2c3e50" stroke-width="1" rx="3"/>
+                    <text x="175" y="95" text-anchor="middle" font-size="12" fill="white">Mobile App</text>
+
+                    <rect x="300" y="70" width="150" height="40" fill="#3498db" stroke="#2c3e50" stroke-width="1" rx="3"/>
+                    <text x="375" y="95" text-anchor="middle" font-size="12" fill="white">Web Interface</text>
+
+                    <rect x="500" y="70" width="150" height="40" fill="#3498db" stroke="#2c3e50" stroke-width="1" rx="3"/>
+                    <text x="575" y="95" text-anchor="middle" font-size="12" fill="white">Admin Portal</text>
+
+                    <rect x="700" y="70" width="150" height="40" fill="#3498db" stroke="#2c3e50" stroke-width="1" rx="3"/>
+                    <text x="775" y="95" text-anchor="middle" font-size="12" fill="white">REST API</text>
+
+                    <!-- Business Logic Layer -->
+                    <rect x="50" y="180" width="900" height="80" fill="#e8f6ff" stroke="#2c3e50" stroke-width="2" rx="5"/>
+                    <text x="500" y="170" text-anchor="middle" font-size="16" font-weight="bold" fill="#2c3e50">Business Logic Layer</text>
+
+                    <rect x="80" y="200" width="130" height="40" fill="#e74c3c" stroke="#2c3e50" stroke-width="1" rx="3"/>
+                    <text x="145" y="225" text-anchor="middle" font-size="12" fill="white">Product Service</text>
+
+                    <rect x="230" y="200" width="130" height="40" fill="#e74c3c" stroke="#2c3e50" stroke-width="1" rx="3"/>
+                    <text x="295" y="225" text-anchor="middle" font-size="12" fill="white">Order Service</text>
+
+                    <rect x="380" y="200" width="130" height="40" fill="#e74c3c" stroke="#2c3e50" stroke-width="1" rx="3"/>
+                    <text x="445" y="225" text-anchor="middle" font-size="12" fill="white">User Service</text>
+
+                    <rect x="530" y="200" width="130" height="40" fill="#e74c3c" stroke="#2c3e50" stroke-width="1" rx="3"/>
+                    <text x="595" y="225" text-anchor="middle" font-size="12" fill="white">Payment Service</text>
+
+                    <rect x="680" y="200" width="130" height="40" fill="#e74c3c" stroke="#2c3e50" stroke-width="1" rx="3"/>
+                    <text x="745" y="225" text-anchor="middle" font-size="12" fill="white">Notification Service</text>
+
+                    <!-- Data Access Layer -->
+                    <rect x="50" y="310" width="900" height="80" fill="#f39c12" stroke="#2c3e50" stroke-width="2" rx="5"/>
+                    <text x="500" y="300" text-anchor="middle" font-size="16" font-weight="bold" fill="#2c3e50">Data Access Layer</text>
+
+                    <rect x="150" y="330" width="120" height="40" fill="#d68910" stroke="#2c3e50" stroke-width="1" rx="3"/>
+                    <text x="210" y="355" text-anchor="middle" font-size="12" fill="white">MySQL Database</text>
+
+                    <rect x="300" y="330" width="120" height="40" fill="#d68910" stroke="#2c3e50" stroke-width="1" rx="3"/>
+                    <text x="360" y="355" text-anchor="middle" font-size="12" fill="white">File Storage</text>
+
+                    <rect x="450" y="330" width="120" height="40" fill="#d68910" stroke="#2c3e50" stroke-width="1" rx="3"/>
+                    <text x="510" y="355" text-anchor="middle" font-size="12" fill="white">Cache Layer</text>
+
+                    <rect x="600" y="330" width="120" height="40" fill="#d68910" stroke="#2c3e50" stroke-width="1" rx="3"/>
+                    <text x="660" y="355" text-anchor="middle" font-size="12" fill="white">Backup Storage</text>
+
+                    <!-- Connection arrows -->
+                    <line x1="175" y1="110" x2="145" y2="200" stroke="#2c3e50" stroke-width="2" marker-end="url(#arrowhead)"/>
+                    <line x1="375" y1="110" x2="295" y2="200" stroke="#2c3e50" stroke-width="2" marker-end="url(#arrowhead)"/>
+                    <line x1="575" y1="110" x2="445" y2="200" stroke="#2c3e50" stroke-width="2" marker-end="url(#arrowhead)"/>
+                    <line x1="145" y1="240" x2="210" y2="330" stroke="#2c3e50" stroke-width="2" marker-end="url(#arrowhead)"/>
+                    <line x1="295" y1="240" x2="360" y2="330" stroke="#2c3e50" stroke-width="2" marker-end="url(#arrowhead)"/>
+
+                    <!-- Arrow marker definition -->
+                    <defs>
+                        <marker id="arrowhead" markerWidth="10" markerHeight="7"
+                         refX="0" refY="3.5" orient="auto">
+                          <polygon points="0 0, 10 3.5, 0 7" fill="#2c3e50" />
+                        </marker>
+                    </defs>
+                </svg>
+            </div>
+
+            <h3>Physical System Design</h3>
+            <table>
+                <tr>
+                    <th>Component</th>
+                    <th>Specification</th>
+                    <th>Purpose</th>
+                </tr>
+                <tr>
+                    <td>Web Server</td>
+                    <td>Apache/Nginx on Ubuntu 20.04</td>
+                    <td>Host e-commerce platform</td>
+                </tr>
+                <tr>
+                    <td>Application Server</td>
+                    <td>PHP 8.0+ Custom Framework</td>
+                    <td>Business logic processing</td>
+                </tr>
+                <tr>
+                    <td>Database Server</td>
+                    <td>MySQL 8.0, 2GB RAM minimum</td>
+                    <td>Store all system data</td>
+                </tr>
+                <tr>
+                    <td>Cloud Hosting</td>
+                    <td>AWS/DigitalOcean VPS</td>
+                    <td>Scalable infrastructure</td>
+                </tr>
+                <tr>
+                    <td>Content Delivery</td>
+                    <td>CloudFlare CDN</td>
+                    <td>Fast image/content delivery</td>
+                </tr>
+                <tr>
+                    <td>Backup System</td>
+                    <td>Daily automated backups</td>
+                    <td>Data protection</td>
+                </tr>
+            </table>
+        </div>
+    </div>
+</body>
+</html>

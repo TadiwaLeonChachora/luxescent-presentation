@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Slide 08: Entity Relationship Diagram - LuxeScent Online</title>
+    <link rel="stylesheet" href="../assets/shared_styles.css">
+</head>
+<body>
+    <div class="presentation-container">
+        <!-- Slide 8: Entity Relationship Diagram -->
+        <div class="slide">
+            <h2>8. Entity Relationship Diagram</h2>
+
+            <div class="diagram-container">
+                <img src="../LuxeScent Online - Entity Relationship Diagram.png" alt="Entity Relationship Diagram" class="uml-diagram" style="max-width: 100%; height: auto;">
+            </div>
+
+            <div class="highlight-box">
+                <h4>Key Entities & Relationships:</h4>
+                <p><strong>Core Entities (9 total):</strong> Customer, Order, Product, Order_Item (associative), Payment, Delivery, Inventory, Category, Brand</p>
+                <p><strong>Key Relationships:</strong> Customer places Orders (1:M), Orders contain Products through Order_Items (M:N), Products belong to Categories (M:1) and Brands (M:1), Products have Inventory (1:1), Orders have Payments (1:1), Orders have Delivery (1:1)</p>
+                <p><strong>Database Design:</strong> Normalized to 3NF, supports product categorization, brand management, inventory tracking, payment verification, and delivery coordination</p>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

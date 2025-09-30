@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LuxeScent Online - Presentation Navigator</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 40px 20px;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .header {
+            background: white;
+            border-radius: 15px;
+            padding: 40px;
+            margin-bottom: 30px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            text-align: center;
+        }
+
+        .header h1 {
+            color: #2c3e50;
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+        }
+
+        .header p {
+            color: #7f8c8d;
+            font-size: 1.1rem;
+        }
+
+        .progress-bar {
+            background: white;
+            border-radius: 10px;
+            padding: 20px;
+            margin-bottom: 30px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        .progress-bar h3 {
+            color: #2c3e50;
+            margin-bottom: 10px;
+            font-size: 1.2rem;
+        }
+
+        .progress-container {
+            background: #ecf0f1;
+            border-radius: 10px;
+            height: 30px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            background: linear-gradient(90deg, #3498db, #2ecc71);
+            height: 100%;
+            width: 33%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+            transition: width 0.3s ease;
+        }
+
+        .slides-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .slide-card {
+            background: white;
+            border-radius: 12px;
+            padding: 25px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            transition: transform 0.2s, box-shadow 0.2s;
+            text-decoration: none;
+            color: inherit;
+            display: block;
+            position: relative;
+        }
+
+        .slide-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+        }
+
+        .slide-number {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: #3498db;
+            color: white;
+            width: 35px;
+            height: 35px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 0.9rem;
+        }
+
+        .slide-card h3 {
+            color: #2c3e50;
+            font-size: 1.3rem;
+            margin-bottom: 10px;
+            padding-right: 50px;
+        }
+
+        .slide-card p {
+            color: #7f8c8d;
+            font-size: 0.95rem;
+            line-height: 1.5;
+        }
+
+        .slide-icon {
+            display: inline-block;
+            margin-right: 8px;
+            font-size: 1.2rem;
+        }
+
+        .section-header {
+            background: rgba(255,255,255,0.15);
+            backdrop-filter: blur(10px);
+            color: white;
+            padding: 15px 25px;
+            border-radius: 10px;
+            margin: 30px 0 20px 0;
+            font-size: 1.3rem;
+            font-weight: bold;
+        }
+
+        .footer {
+            background: white;
+            border-radius: 10px;
+            padding: 20px;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            margin-top: 30px;
+        }
+
+        .footer p {
+            color: #7f8c8d;
+            margin: 5px 0;
+        }
+
+        .btn-view-all {
+            display: inline-block;
+            background: #3498db;
+            color: white;
+            padding: 12px 30px;
+            border-radius: 8px;
+            text-decoration: none;
+            margin-top: 15px;
+            font-weight: bold;
+            transition: background 0.3s;
+        }
+
+        .btn-view-all:hover {
+            background: #2980b9;
+        }
+
+        @media (max-width: 768px) {
+            .slides-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .header h1 {
+                font-size: 1.8rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <div class="header">
+            <h1>🎓 LuxeScent Online Presentation</h1>
+            <p>Systems Analysis & Design - INFO104</p>
+            <p><strong>Midlands State University</strong></p>
+        </div>
+
+        <!-- Progress Bar -->
+        <div class="progress-bar">
+            <h3>Project Progress: Iteration 6 of 6</h3>
+            <div class="progress-container">
+                <div class="progress-fill" style="width: 100%;">100% Complete ✓</div>
+            </div>
+        </div>
+
+        <!-- Introduction Section -->
+        <div class="section-header">📋 Introduction & Overview</div>
+        <div class="slides-grid">
+            <a href="slides/slide_00_title.html" class="slide-card">
+                <div class="slide-number">00</div>
+                <h3><span class="slide-icon">🏷️</span>Title Slide</h3>
+                <p>LuxeScent Online - Designer Perfume E-commerce Platform. Project introduction and team information.</p>
+            </a>
+
+            <a href="slides/slide_01_business_scenario.html" class="slide-card">
+                <div class="slide-number">01</div>
+                <h3><span class="slide-icon">💼</span>Business Scenario</h3>
+                <p>Business model, target market (ages 25-55), value proposition, and key challenges addressed in Zimbabwe.</p>
+            </a>
+        </div>
+
+        <!-- Feasibility Analysis Section -->
+        <div class="section-header">📊 Feasibility Analysis</div>
+        <div class="slides-grid">
+            <a href="slides/slide_02_financial_analysis.html" class="slide-card">
+                <div class="slide-number">02</div>
+                <h3><span class="slide-icon">💰</span>Financial Analysis</h3>
+                <p>Investment breakdown ($15,800), ROI (49.7% Year 1), NPV ($27,373), and 1.6-year payback period.</p>
+            </a>
+
+            <a href="slides/slide_03_technical_feasibility.html" class="slide-card">
+                <div class="slide-number">03</div>
+                <h3><span class="slide-icon">⚙️</span>Technical Feasibility</h3>
+                <p>Technical and operational feasibility, project timeline with Gantt chart, and 20-week implementation plan.</p>
+            </a>
+
+            <a href="slides/slide_04_requirements_gathering.html" class="slide-card">
+                <div class="slide-number">04</div>
+                <h3><span class="slide-icon">📝</span>Requirements Gathering</h3>
+                <p>39 functional requirements and 24 non-functional requirements from interviews, surveys, and analysis.</p>
+            </a>
+        </div>
+
+        <!-- System Design Section -->
+        <div class="section-header">🎨 System Design & Modeling</div>
+        <div class="slides-grid">
+            <a href="slides/slide_05_use_case_diagram.html" class="slide-card">
+                <div class="slide-number">05</div>
+                <h3><span class="slide-icon">👥</span>Use Case Diagram</h3>
+                <p>10 use cases with Customer, Administrator, Payment System, and Delivery Service actors.</p>
+            </a>
+
+            <a href="slides/slide_06_system_architecture.html" class="slide-card">
+                <div class="slide-number">06</div>
+                <h3><span class="slide-icon">🏗️</span>System Architecture</h3>
+                <p>Three-tier logical architecture: Presentation, Business Logic, and Data Access layers.</p>
+            </a>
+
+            <a href="slides/slide_07a_context_diagram.html" class="slide-card">
+                <div class="slide-number">07a</div>
+                <h3><span class="slide-icon">🌐</span>Context Diagram</h3>
+                <p>DFD Level 0: System as single process with 4 external entities (Customer, Admin, Payment Provider, Delivery Service).</p>
+            </a>
+
+            <a href="slides/slide_07b_dfd_level1.html" class="slide-card">
+                <div class="slide-number">07b</div>
+                <h3><span class="slide-icon">🔄</span>Data Flow Diagram - Level 1</h3>
+                <p>Detailed DFD showing data stores (Products, Orders, Customers, Inventory) and data flows between entities.</p>
+            </a>
+
+            <a href="slides/slide_08_entity_relationship_diagram.html" class="slide-card">
+                <div class="slide-number">08</div>
+                <h3><span class="slide-icon">🗄️</span>Entity Relationship Diagram</h3>
+                <p>Database design with 7 entities: Customer, Product, Order, Payment, Inventory, Admin, and relationships.</p>
+            </a>
+
+            <a href="slides/slide_09_class_diagram.html" class="slide-card">
+                <div class="slide-number">09</div>
+                <h3><span class="slide-icon">📦</span>UML Class Diagram</h3>
+                <p>Complete object-oriented design with 9 classes, attributes, methods, and relationships.</p>
+            </a>
+
+            <a href="slides/slide_10_activity_diagram.html" class="slide-card">
+                <div class="slide-number">10</div>
+                <h3><span class="slide-icon">🔀</span>Activity Diagram</h3>
+                <p>Order processing workflow with swimlanes for Customer, System, and Payment/Delivery services.</p>
+            </a>
+
+            <a href="slides/slide_10a_state_diagram.html" class="slide-card">
+                <div class="slide-number">10a</div>
+                <h3><span class="slide-icon">🔄</span>State Diagram</h3>
+                <p>Order lifecycle state machine: Pending → Processing → Shipped → Delivered → Completed. Includes error states (Cancelled, Payment Failed, Returned).</p>
+            </a>
+
+            <a href="slides/slide_11_sequence_diagram.html" class="slide-card">
+                <div class="slide-number">11</div>
+                <h3><span class="slide-icon">⏱️</span>Sequence Diagram</h3>
+                <p>Place order interaction flow showing messages between UI, Order, Payment, and WhatsApp services.</p>
+            </a>
+
+            <a href="slides/slide_12_package_diagram.html" class="slide-card">
+                <div class="slide-number">12</div>
+                <h3><span class="slide-icon">📚</span>Package Diagram</h3>
+                <p>System architecture packages organized in Presentation, Business Logic, and Data Access layers.</p>
+            </a>
+        </div>
+
+        <!-- Requirements & Planning Section -->
+        <div class="section-header">✅ Requirements Alignment & Planning</div>
+        <div class="slides-grid">
+            <a href="slides/slide_13a_business_requirements.html" class="slide-card">
+                <div class="slide-number">13a</div>
+                <h3><span class="slide-icon">🎯</span>Business Requirements Alignment</h3>
+                <p>How design solutions meet business needs: mobile-first, local payments, WhatsApp support, product authentication.</p>
+            </a>
+
+            <a href="slides/slide_13b_technical_requirements.html" class="slide-card">
+                <div class="slide-number">13b</div>
+                <h3><span class="slide-icon">⚙️</span>Technical Requirements Satisfaction</h3>
+                <p>Performance, scalability, security, and compliance requirements with technical solutions and success metrics.</p>
+            </a>
+
+            <a href="slides/slide_14_risk_management.html" class="slide-card">
+                <div class="slide-number">14</div>
+                <h3><span class="slide-icon">⚠️</span>Risk Management</h3>
+                <p>Risk identification, assessment, and mitigation strategies for technical and business risks.</p>
+            </a>
+
+            <a href="slides/slide_15a_implementation_timeline.html" class="slide-card">
+                <div class="slide-number">15a</div>
+                <h3><span class="slide-icon">🗺️</span>Implementation Timeline</h3>
+                <p>4-phase, 20-week implementation plan: Foundation → Development → Testing → Launch. Includes post-launch support roadmap.</p>
+            </a>
+
+            <a href="slides/slide_15b_success_metrics.html" class="slide-card">
+                <div class="slide-number">15b</div>
+                <h3><span class="slide-icon">📊</span>Success Metrics & KPIs</h3>
+                <p>Technical and business KPIs: 99% uptime, 100+ users month 1, $4000+ monthly sales. Financial targets: 49.7% ROI, 1.6yr payback.</p>
+            </a>
+        </div>
+
+        <!-- Conclusion Section -->
+        <div class="section-header">🎬 Conclusion</div>
+        <div class="slides-grid">
+            <a href="slides/slide_16_conclusion.html" class="slide-card">
+                <div class="slide-number">16</div>
+                <h3><span class="slide-icon">✨</span>Conclusion & Recommendations</h3>
+                <p>Project summary, key findings, recommendations, and next steps for LuxeScent Online.</p>
+            </a>
+        </div>
+
+        <!-- Footer -->
+        <div class="footer">
+            <p><strong>Presented by:</strong> Leon Chachora (MIA238) and Blessing Gwenzi (MIA233)</p>
+            <p><strong>Course:</strong> INFO104 Systems Analysis and Design</p>
+            <p><strong>Date:</strong> September 2025</p>
+            <a href="luxescent_presentation.html" class="btn-view-all">📄 View Full Presentation</a>
+        </div>
+    </div>
+</body>
+</html>

@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Slide 09: UML Class Diagram - LuxeScent Online</title>
+    <link rel="stylesheet" href="../assets/shared_styles.css">
+</head>
+<body>
+    <div class="presentation-container">
+        <!-- Slide 9: Class Diagram -->
+        <div class="slide">
+            <h2>9. UML Class Diagram</h2>
+
+            <div class="diagram-section">
+
+                <div class="diagram-container">
+                    <svg width="1200" height="900" viewBox="0 0 1200 900" style="max-width: 100%; height: auto;">
+                        <!-- Title -->
+                        <text x="600" y="25" text-anchor="middle" font-size="18" font-weight="bold" fill="#2c3e50">LuxeScent Online - Complete UML Class Diagram</text>
+
+                        <!-- Customer Class -->
+                        <g id="customer-class">
+                            <rect x="50" y="50" width="220" height="240" fill="#e3f2fd" stroke="#2c3e50" stroke-width="2"/>
+                            <rect x="50" y="50" width="220" height="35" fill="#2196f3" stroke="#2c3e50" stroke-width="2"/>
+                            <text x="160" y="72" text-anchor="middle" font-size="14" font-weight="bold" fill="white">Customer</text>
+
+                            <!-- Attributes -->
+                            <text x="60" y="100" font-size="11" fill="#2c3e50">- customerID: int</text>
+                            <text x="60" y="115" font-size="11" fill="#2c3e50">- firstName: string</text>
+                            <text x="60" y="130" font-size="11" fill="#2c3e50">- lastName: string</text>
+                            <text x="60" y="145" font-size="11" fill="#2c3e50">- email: string</text>
+                            <text x="60" y="160" font-size="11" fill="#2c3e50">- phone: string</text>
+                            <text x="60" y="175" font-size="11" fill="#2c3e50">- address: string</text>
+                            <text x="60" y="190" font-size="11" fill="#2c3e50">- city: string</text>
+                            <text x="60" y="205" font-size="11" fill="#2c3e50">- dateRegistered: date</text>
+                            <text x="60" y="220" font-size="11" fill="#2c3e50">- isActive: boolean</text>
+
+                            <line x1="50" y1="230" x2="270" y2="230" stroke="#2c3e50" stroke-width="1"/>
+
+                            <!-- Methods -->
+                            <text x="60" y="245" font-size="11" fill="#2c3e50">+ register(): bool</text>
+                            <text x="60" y="260" font-size="11" fill="#2c3e50">+ login(): bool</text>
+                            <text x="60" y="275" font-size="11" fill="#2c3e50">+ updateProfile(): void</text>
+                        </g>
+
+                        <!-- Order Class -->
+                        <g id="order-class">
+                            <rect x="350" y="50" width="240" height="280" fill="#fff3e0" stroke="#2c3e50" stroke-width="2"/>
+                            <rect x="350" y="50" width="240" height="35" fill="#ff9800" stroke="#2c3e50" stroke-width="2"/>
+                            <text x="470" y="72" text-anchor="middle" font-size="14" font-weight="bold" fill="white">Order</text>
+
+                            <!-- Attributes -->
+                            <text x="360" y="100" font-size="11" fill="#2c3e50">- orderID: int</text>
+                            <text x="360" y="115" font-size="11" fill="#2c3e50">- customerID: int</text>
+                            <text x="360" y="130" font-size="11" fill="#2c3e50">- orderDate: date</text>
+                            <text x="360" y="145" font-size="11" fill="#2c3e50">- totalAmount: decimal</text>
+                            <text x="360" y="160" font-size="11" fill="#2c3e50">- deliveryFee: decimal</text>
+                            <text x="360" y="175" font-size="11" fill="#2c3e50">- orderStatus: string</text>
+                            <text x="360" y="190" font-size="11" fill="#2c3e50">- deliveryAddress: string</text>
+                            <text x="360" y="205" font-size="11" fill="#2c3e50">- deliveryCity: string</text>
+                            <text x="360" y="220" font-size="11" fill="#2c3e50">- customerNotes: string</text>
+
+                            <line x1="350" y1="230" x2="590" y2="230" stroke="#2c3e50" stroke-width="1"/>
+
+                            <!-- Methods -->
+                            <text x="360" y="245" font-size="11" fill="#2c3e50">+ createOrder(): bool</text>
+                            <text x="360" y="260" font-size="11" fill="#2c3e50">+ calculateTotal(): decimal</text>
+                            <text x="360" y="275" font-size="11" fill="#2c3e50">+ updateStatus(status: string): void</text>
+                            <text x="360" y="290" font-size="11" fill="#2c3e50">+ verifyPayment(): bool</text>
+                            <text x="360" y="305" font-size="11" fill="#2c3e50">+ scheduleDelivery(): void</text>
+                            <text x="360" y="320" font-size="11" fill="#2c3e50">+ sendConfirmation(): void</text>
+                        </g>
+
+                        <!-- Payment Class -->
+                        <g id="payment-class">
+                            <rect x="50" y="350" width="220" height="220" fill="#f3e5f5" stroke="#2c3e50" stroke-width="2"/>
+                            <rect x="50" y="350" width="220" height="35" fill="#9c27b0" stroke="#2c3e50" stroke-width="2"/>
+                            <text x="160" y="372" text-anchor="middle" font-size="14" font-weight="bold" fill="white">Payment</text>
+
+                            <!-- Attributes -->
+                            <text x="60" y="400" font-size="11" fill="#2c3e50">- paymentID: int</text>
+                            <text x="60" y="415" font-size="11" fill="#2c3e50">- orderID: int</text>
+                            <text x="60" y="430" font-size="11" fill="#2c3e50">- paymentMethod: string</text>
+                            <text x="60" y="445" font-size="11" fill="#2c3e50">- paymentStatus: string</text>
+                            <text x="60" y="460" font-size="11" fill="#2c3e50">- transactionRef: string</text>
+                            <text x="60" y="475" font-size="11" fill="#2c3e50">- amount: decimal</text>
+                            <text x="60" y="490" font-size="11" fill="#2c3e50">- paymentDate: date</text>
+                            <text x="60" y="505" font-size="11" fill="#2c3e50">- mobileNumber: string</text>
+
+                            <line x1="50" y1="515" x2="270" y2="515" stroke="#2c3e50" stroke-width="1"/>
+
+                            <!-- Methods -->
+                            <text x="60" y="530" font-size="11" fill="#2c3e50">+ verifyEcoCash(): bool</text>
+                            <text x="60" y="545" font-size="11" fill="#2c3e50">+ verifyOneMoney(): bool</text>
+                            <text x="60" y="560" font-size="11" fill="#2c3e50">+ verifyBankCard(): bool</text>
+                        </g>
+
+                        <!-- Product Class -->
+                        <g id="product-class">
+                            <rect x="670" y="50" width="220" height="260" fill="#e8f5e9" stroke="#2c3e50" stroke-width="2"/>
+                            <rect x="670" y="50" width="220" height="35" fill="#4caf50" stroke="#2c3e50" stroke-width="2"/>
+                            <text x="780" y="72" text-anchor="middle" font-size="14" font-weight="bold" fill="white">Product</text>
+
+                            <!-- Attributes -->
+                            <text x="680" y="100" font-size="11" fill="#2c3e50">- productID: int</text>
+                            <text x="680" y="115" font-size="11" fill="#2c3e50">- productName: string</text>
+                            <text x="680" y="130" font-size="11" fill="#2c3e50">- description: string</text>
+                            <text x="680" y="145" font-size="11" fill="#2c3e50">- price: decimal</text>
+                            <text x="680" y="160" font-size="11" fill="#2c3e50">- size: string</text>
+                            <text x="680" y="175" font-size="11" fill="#2c3e50">- imageURL: string</text>
+                            <text x="680" y="190" font-size="11" fill="#2c3e50">- categoryID: int</text>
+                            <text x="680" y="205" font-size="11" fill="#2c3e50">- brandID: int</text>
+                            <text x="680" y="220" font-size="11" fill="#2c3e50">- dateAdded: date</text>
+                            <text x="680" y="235" font-size="11" fill="#2c3e50">- isActive: boolean</text>
+
+                            <line x1="670" y1="245" x2="890" y2="245" stroke="#2c3e50" stroke-width="1"/>
+
+                            <!-- Methods -->
+                            <text x="680" y="260" font-size="11" fill="#2c3e50">+ getDetails(): ProductInfo</text>
+                            <text x="680" y="275" font-size="11" fill="#2c3e50">+ updatePrice(price: decimal): void</text>
+                            <text x="680" y="290" font-size="11" fill="#2c3e50">+ checkAvailability(): bool</text>
+                            <text x="680" y="305" font-size="11" fill="#2c3e50">+ applyDiscount(percent: int): void</text>
+                        </g>
+
+                        <!-- OrderItem Class (Associative) -->
+                        <g id="orderitem-class">
+                            <rect x="670" y="370" width="220" height="180" fill="#fce4ec" stroke="#2c3e50" stroke-width="2"/>
+                            <rect x="670" y="370" width="220" height="35" fill="#e91e63" stroke="#2c3e50" stroke-width="2"/>
+                            <text x="780" y="392" text-anchor="middle" font-size="14" font-weight="bold" fill="white">OrderItem</text>
+
+                            <!-- Attributes -->
+                            <text x="680" y="420" font-size="11" fill="#2c3e50">- orderItemID: int</text>
+                            <text x="680" y="435" font-size="11" fill="#2c3e50">- orderID: int</text>
+                            <text x="680" y="450" font-size="11" fill="#2c3e50">- productID: int</text>
+                            <text x="680" y="465" font-size="11" fill="#2c3e50">- quantity: int</text>
+                            <text x="680" y="480" font-size="11" fill="#2c3e50">- unitPrice: decimal</text>
+                            <text x="680" y="495" font-size="11" fill="#2c3e50">- subtotal: decimal</text>
+
+                            <line x1="670" y1="505" x2="890" y2="505" stroke="#2c3e50" stroke-width="1"/>
+
+                            <!-- Methods -->
+                            <text x="680" y="520" font-size="11" fill="#2c3e50">+ calculateSubtotal(): decimal</text>
+                            <text x="680" y="535" font-size="11" fill="#2c3e50">+ updateQuantity(qty: int): void</text>
+                        </g>
+
+                        <!-- Inventory Class -->
+                        <g id="inventory-class">
+                            <rect x="950" y="50" width="220" height="200" fill="#fff9c4" stroke="#2c3e50" stroke-width="2"/>
+                            <rect x="950" y="50" width="220" height="35" fill="#fbc02d" stroke="#2c3e50" stroke-width="2"/>
+                            <text x="1060" y="72" text-anchor="middle" font-size="14" font-weight="bold" fill="white">Inventory</text>
+
+                            <!-- Attributes -->
+                            <text x="960" y="100" font-size="11" fill="#2c3e50">- inventoryID: int</text>
+                            <text x="960" y="115" font-size="11" fill="#2c3e50">- productID: int</text>
+                            <text x="960" y="130" font-size="11" fill="#2c3e50">- stockLevel: int</text>
+                            <text x="960" y="145" font-size="11" fill="#2c3e50">- reorderLevel: int</text>
+                            <text x="960" y="160" font-size="11" fill="#2c3e50">- lastUpdated: date</text>
+                            <text x="960" y="175" font-size="11" fill="#2c3e50">- location: string</text>
+                            <text x="960" y="190" font-size="11" fill="#2c3e50">- isAvailable: boolean</text>
+
+                            <line x1="950" y1="200" x2="1170" y2="200" stroke="#2c3e50" stroke-width="1"/>
+
+                            <!-- Methods -->
+                            <text x="960" y="215" font-size="11" fill="#2c3e50">+ updateStock(qty: int): void</text>
+                            <text x="960" y="230" font-size="11" fill="#2c3e50">+ checkReorderLevel(): bool</text>
+                            <text x="960" y="245" font-size="11" fill="#2c3e50">+ validateStock(qty: int): bool</text>
+                        </g>
+
+                        <!-- Category Class -->
+                        <g id="category-class">
+                            <rect x="950" y="300" width="220" height="140" fill="#e1f5fe" stroke="#2c3e50" stroke-width="2"/>
+                            <rect x="950" y="300" width="220" height="35" fill="#0288d1" stroke="#2c3e50" stroke-width="2"/>
+                            <text x="1060" y="322" text-anchor="middle" font-size="14" font-weight="bold" fill="white">Category</text>
+
+                            <!-- Attributes -->
+                            <text x="960" y="350" font-size="11" fill="#2c3e50">- categoryID: int</text>
+                            <text x="960" y="365" font-size="11" fill="#2c3e50">- categoryName: string</text>
+                            <text x="960" y="380" font-size="11" fill="#2c3e50">- description: string</text>
+                            <text x="960" y="395" font-size="11" fill="#2c3e50">- isActive: boolean</text>
+
+                            <line x1="950" y1="405" x2="1170" y2="405" stroke="#2c3e50" stroke-width="1"/>
+
+                            <!-- Methods -->
+                            <text x="960" y="420" font-size="11" fill="#2c3e50">+ getProducts(): Product[]</text>
+                            <text x="960" y="435" font-size="11" fill="#2c3e50">+ addProduct(p: Product): void</text>
+                        </g>
+
+                        <!-- Brand Class -->
+                        <g id="brand-class">
+                            <rect x="950" y="490" width="220" height="160" fill="#fce4ec" stroke="#2c3e50" stroke-width="2"/>
+                            <rect x="950" y="490" width="220" height="35" fill="#c2185b" stroke="#2c3e50" stroke-width="2"/>
+                            <text x="1060" y="512" text-anchor="middle" font-size="14" font-weight="bold" fill="white">Brand</text>
+
+                            <!-- Attributes -->
+                            <text x="960" y="540" font-size="11" fill="#2c3e50">- brandID: int</text>
+                            <text x="960" y="555" font-size="11" fill="#2c3e50">- brandName: string</text>
+                            <text x="960" y="570" font-size="11" fill="#2c3e50">- description: string</text>
+                            <text x="960" y="585" font-size="11" fill="#2c3e50">- countryOrigin: string</text>
+                            <text x="960" y="600" font-size="11" fill="#2c3e50">- isActive: boolean</text>
+
+                            <line x1="950" y1="610" x2="1170" y2="610" stroke="#2c3e50" stroke-width="1"/>
+
+                            <!-- Methods -->
+                            <text x="960" y="625" font-size="11" fill="#2c3e50">+ getProducts(): Product[]</text>
+                            <text x="960" y="640" font-size="11" fill="#2c3e50">+ updateInfo(): void</text>
+                        </g>
+
+                        <!-- Delivery Class -->
+                        <g id="delivery-class">
+                            <rect x="350" y="400" width="240" height="200" fill="#e0f2f1" stroke="#2c3e50" stroke-width="2"/>
+                            <rect x="350" y="400" width="240" height="35" fill="#00897b" stroke="#2c3e50" stroke-width="2"/>
+                            <text x="470" y="422" text-anchor="middle" font-size="14" font-weight="bold" fill="white">Delivery</text>
+
+                            <!-- Attributes -->
+                            <text x="360" y="450" font-size="11" fill="#2c3e50">- deliveryID: int</text>
+                            <text x="360" y="465" font-size="11" fill="#2c3e50">- orderID: int</text>
+                            <text x="360" y="480" font-size="11" fill="#2c3e50">- deliveryStatus: string</text>
+                            <text x="360" y="495" font-size="11" fill="#2c3e50">- scheduledDate: date</text>
+                            <text x="360" y="510" font-size="11" fill="#2c3e50">- actualDate: date</text>
+                            <text x="360" y="525" font-size="11" fill="#2c3e50">- courierName: string</text>
+                            <text x="360" y="540" font-size="11" fill="#2c3e50">- trackingNumber: string</text>
+                            <text x="360" y="555" font-size="11" fill="#2c3e50">- deliveryNotes: string</text>
+
+                            <line x1="350" y1="565" x2="590" y2="565" stroke="#2c3e50" stroke-width="1"/>
+
+                            <!-- Methods -->
+                            <text x="360" y="580" font-size="11" fill="#2c3e50">+ scheduleDelivery(): void</text>
+                            <text x="360" y="595" font-size="11" fill="#2c3e50">+ updateStatus(status: string): void</text>
+                        </g>
+
+                        <!-- Relationships -->
+                        <defs>
+                            <marker id="arrow" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto">
+                                <path d="M0,0 L0,6 L9,3 z" fill="#2c3e50"/>
+                            </marker>
+                        </defs>
+
+                        <!-- Customer to Order (1:*) -->
+                        <line x1="270" y1="150" x2="350" y2="150" stroke="#2c3e50" stroke-width="2" marker-end="url(#arrow)"/>
+                        <text x="300" y="145" font-size="11" fill="#2c3e50" font-weight="bold">places</text>
+                        <text x="275" y="145" font-size="10" fill="#2c3e50">1</text>
+                        <text x="340" y="145" font-size="10" fill="#2c3e50">*</text>
+
+                        <!-- Order to Payment (1:1) -->
+                        <line x1="270" y1="290" x2="270" y2="450" stroke="#2c3e50" stroke-width="2" marker-end="url(#arrow)"/>
+                        <text x="280" y="370" font-size="11" fill="#2c3e50" font-weight="bold">has</text>
+                        <text x="275" y="300" font-size="10" fill="#2c3e50">1</text>
+                        <text x="275" y="445" font-size="10" fill="#2c3e50">1</text>
+
+                        <!-- Order to Delivery (1:1) -->
+                        <line x1="470" y1="330" x2="470" y2="400" stroke="#2c3e50" stroke-width="2" marker-end="url(#arrow)"/>
+                        <text x="480" y="365" font-size="11" fill="#2c3e50" font-weight="bold">scheduled</text>
+                        <text x="475" y="340" font-size="10" fill="#2c3e50">1</text>
+                        <text x="475" y="395" font-size="10" fill="#2c3e50">1</text>
+
+                        <!-- Order to OrderItem (1:*) -->
+                        <line x1="590" y1="200" x2="670" y2="450" stroke="#2c3e50" stroke-width="2" marker-end="url(#arrow)"/>
+                        <text x="620" y="320" font-size="11" fill="#2c3e50" font-weight="bold">contains</text>
+                        <text x="595" y="210" font-size="10" fill="#2c3e50">1</text>
+                        <text x="665" y="445" font-size="10" fill="#2c3e50">*</text>
+
+                        <!-- Product to OrderItem (1:*) -->
+                        <line x1="780" y1="310" x2="780" y2="370" stroke="#2c3e50" stroke-width="2" marker-end="url(#arrow)"/>
+                        <text x="790" y="340" font-size="11" fill="#2c3e50" font-weight="bold">ordered in</text>
+                        <text x="785" y="320" font-size="10" fill="#2c3e50">1</text>
+                        <text x="785" y="365" font-size="10" fill="#2c3e50">*</text>
+
+                        <!-- Product to Inventory (1:1) -->
+                        <line x1="890" y1="150" x2="950" y2="150" stroke="#2c3e50" stroke-width="2" marker-end="url(#arrow)"/>
+                        <text x="910" y="145" font-size="11" fill="#2c3e50" font-weight="bold">tracked by</text>
+                        <text x="895" y="145" font-size="10" fill="#2c3e50">1</text>
+                        <text x="945" y="145" font-size="10" fill="#2c3e50">1</text>
+
+                        <!-- Product to Category (M:1) -->
+                        <line x1="890" y1="200" x2="1060" y2="300" stroke="#2c3e50" stroke-width="2" marker-end="url(#arrow)"/>
+                        <text x="960" y="245" font-size="11" fill="#2c3e50" font-weight="bold">belongs to</text>
+                        <text x="895" y="210" font-size="10" fill="#2c3e50">*</text>
+                        <text x="1055" y="295" font-size="10" fill="#2c3e50">1</text>
+
+                        <!-- Product to Brand (M:1) -->
+                        <line x1="890" y1="250" x2="1060" y2="490" stroke="#2c3e50" stroke-width="2" marker-end="url(#arrow)"/>
+                        <text x="960" y="365" font-size="11" fill="#2c3e50" font-weight="bold">manufactured by</text>
+                        <text x="895" y="260" font-size="10" fill="#2c3e50">*</text>
+                        <text x="1055" y="485" font-size="10" fill="#2c3e50">1</text>
+
+                        <!-- Legend -->
+                        <rect x="50" y="650" width="300" height="220" fill="#ecf0f1" stroke="#2c3e50" stroke-width="2" rx="5"/>
+                        <text x="200" y="675" text-anchor="middle" font-size="14" font-weight="bold" fill="#2c3e50">Class Diagram Legend</text>
+
+                        <text x="60" y="700" font-size="11" fill="#2c3e50" font-weight="bold">Visibility:</text>
+                        <text x="60" y="715" font-size="10" fill="#2c3e50">- private (only within class)</text>
+                        <text x="60" y="730" font-size="10" fill="#2c3e50">+ public (accessible everywhere)</text>
+
+                        <text x="60" y="755" font-size="11" fill="#2c3e50" font-weight="bold">Relationships:</text>
+                        <text x="60" y="770" font-size="10" fill="#2c3e50">1 = one instance</text>
+                        <text x="60" y="785" font-size="10" fill="#2c3e50">* = zero or more instances</text>
+                        <text x="60" y="800" font-size="10" fill="#2c3e50">1..* = one or more instances</text>
+
+                        <text x="60" y="825" font-size="11" fill="#2c3e50" font-weight="bold">Color Coding:</text>
+                        <rect x="60" y="830" width="15" height="10" fill="#e3f2fd"/>
+                        <text x="80" y="838" font-size="10" fill="#2c3e50">Customer/User</text>
+                        <rect x="180" y="830" width="15" height="10" fill="#fff3e0"/>
+                        <text x="200" y="838" font-size="10" fill="#2c3e50">Order</text>
+
+                        <rect x="60" y="845" width="15" height="10" fill="#e8f5e9"/>
+                        <text x="80" y="853" font-size="10" fill="#2c3e50">Product</text>
+                        <rect x="180" y="845" width="15" height="10" fill="#f3e5f5"/>
+                        <text x="200" y="853" font-size="10" fill="#2c3e50">Payment</text>
+                    </svg>
+                </div>
+
+            </div>
+
+            <div class="highlight-box">
+                <h4>Class Diagram Key Features:</h4>
+                <p><strong>Core Classes (9 total):</strong> Customer, Order, OrderItem (associative class), Payment, Product, Inventory, Category, Brand, Delivery</p>
+                <p><strong>Key Relationships:</strong> Customer places Orders (1:*), Orders contain Products via OrderItems (M:N), Products tracked by Inventory (1:1), Products belong to Categories (M:1) and Brands (M:1)</p>
+                <p><strong>Payment Verification:</strong> Payment class handles external payment verification through mobile money gateways (EcoCash, OneMoney) and bank cards</p>
+                <p><strong>Order Fulfillment:</strong> Each Order has one Payment (1:1) and one Delivery (1:1) for complete order tracking</p>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

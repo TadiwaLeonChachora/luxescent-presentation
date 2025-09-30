@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Slide 05: Use Case Diagram - LuxeScent Online</title>
+    <link rel="stylesheet" href="../assets/shared_styles.css">
+</head>
+<body>
+    <div class="presentation-container">
+        <!-- Slide 5: Use Case Diagram -->
+        <div class="slide">
+            <h2>5. Use Case Diagram</h2>
+
+            <div class="diagram-container">
+                <img src="../LuxeScent Online - Use Case Diagram.png" alt="Use Case Diagram" class="uml-diagram" style="max-width: 100%; height: auto; background: #000;">
+            </div>
+
+            <div class="highlight-box">
+                <h4>Key Use Cases Identified:</h4>
+                <p><strong>Actors:</strong> Customer, Store Admin, Payment System, Delivery Service</p>
+                <p><strong>Customer Use Cases:</strong> Browse Products, Search Products (with «extend»), Login/logout (with «extend» Register Account), Add to Cart, Checkout, Place Order, Track Order, Update Profile, Customer Support</p>
+                <p><strong>Admin Use Cases:</strong> Manage Products, Manage Inventory, Customer Support, Manage Orders, Generate Reports, Schedule Delivery</p>
+                <p><strong>External System Use Cases:</strong> Process Payment (Payment System), Send Notifications</p>
+                <p><strong>Relationships:</strong> Checkout «include» Place Order, Place Order «include» Process Payment and Send Notifications</p>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

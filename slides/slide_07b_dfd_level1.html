@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Slide 07b: Data Flow Diagram Level 1 - LuxeScent Online</title>
+    <link rel="stylesheet" href="../assets/shared_styles.css">
+</head>
+<body>
+    <div class="presentation-container">
+        <!-- Slide 7b: Data Flow Diagram Level 1 -->
+        <div class="slide">
+            <h2>7b. Data Flow Diagram - Level 1</h2>
+
+            <div class="diagram-container">
+                <img src="../level 1 DFD.png" alt="Data Flow Diagram Level 1 - LuxeScent Online System" class="uml-diagram" style="max-width: 100%; height: auto;">
+            </div>
+
+            <div class="highlight-box">
+                <h4>DFD Level 1 - Process Decomposition:</h4>
+                <p><strong>Purpose:</strong> Shows the internal processes of the LuxeScent Online System and how data flows between them.</p>
+                <p><strong>Main Process:</strong> LuxeScent Online System decomposed into data stores and data flows between external entities.</p>
+                <p><strong>Data Stores:</strong> D1-Products (product catalog), D2-Orders (order records), D3-Customers (customer accounts), D4-Inventory (stock levels)</p>
+                <p><strong>Key Data Flows:</strong> Customer browses products → places orders → system verifies payment → coordinates delivery. Administrator manages products and inventory, processes orders, generates reports.</p>
+                <p><strong>Note:</strong> This level shows data movement but doesn't decompose the system into sub-processes. A more detailed Level 2 DFD could break down into: 1.0 Manage Products, 2.0 Process Orders, 3.0 Verify Payments, 4.0 Manage Deliveries.</p>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
